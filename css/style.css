@@ -53,7 +53,8 @@ p{margin:.4em 0}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
 .row-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.people-bar{display:flex;gap:8px;align-items:center}
+.people-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:100%}
+.people-bar select{min-width:0;max-width:100%}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .field{display:flex;flex-direction:column;gap:6px;margin:8px 0;font-size:.92rem;color:var(--muted)}
 .field>span,.field>label{font-weight:600}
