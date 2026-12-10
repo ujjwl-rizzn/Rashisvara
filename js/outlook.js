@@ -50,6 +50,7 @@
   };
   // Tara bala: count from the birth star to the day's Moon star, in nines. Quality of each of the nine.
   const TARA_Q = [0, 1, -1, 1, -1, 1, -1, 1, 1];           // Janma, Sampat, Vipat, Kshema, Pratyari, Sadhana, Naidhana, Mitra, Parama Mitra
+  const SPREAD = 2.2;                                        // how far an area's score is pulled from the average of all nine
   const TARA_W = 1.5;
   const DAYLORD_W = 1.2;                                     // weight of the weekday lord and the Moon-star lord (day outlook only)
   // Segment (1..8 of daylight) for Rahu Kaal, Yamaganda, Gulika by weekday (0 = Sunday)
@@ -347,14 +348,17 @@
     const end = shiftDays(start, cfg.days, ctx.zone);
     const ws = windowStats(ctx, period, start, end);
     const tablePct = calTable(ctx, period, false), tableAll = calTable(ctx, period, true);
-    const areas = {}; const raw = [];
-    for (const key of AREA_KEYS) {
-      const s = scoreArea(ctx, ctx.areas[key], ws);
-      const pct = percentile(s.S, tablePct);
-      areas[key] = { key, S: s.S, parts: { N: s.N, D: s.D, T: s.T }, pct, label: labelOf(pct), natalLabel: R.labelFor(ctx.areas[key].natalScore), sav: ctx.areas[key].savMean, dasha: s.dasha, tr: s.tr, dl: s.dl, best: [], caution: [] };
-      raw.push(s.S);
+    const areas = {};
+    // Every area is scored on its own houses, rulers and significators. The shared planet positions would make the nine areas
+    // look alike, so each area's distance from the average of the nine is stretched (SPREAD) before it is compared with typical periods.
+    const scored = AREA_KEYS.map((key) => ({ key, s: scoreArea(ctx, ctx.areas[key], ws) }));
+    const raw = scored.map((x) => x.s.S), mean0 = sum(raw) / raw.length;
+    for (const { key, s } of scored) {
+      const S = mean0 + SPREAD * (s.S - mean0);
+      const pct = percentile(S, tablePct);
+      areas[key] = { key, S, parts: { N: s.N, D: s.D, T: s.T }, pct, label: labelOf(pct), natalLabel: R.labelFor(ctx.areas[key].natalScore), sav: ctx.areas[key].savMean, dasha: s.dasha, tr: s.tr, dl: s.dl, best: [], caution: [] };
     }
-    const meanS = sum(raw) / raw.length, pctAll = percentile(meanS, tableAll);
+    const meanS = mean0, pctAll = percentile(meanS, tableAll);
     const topTr = AREA_KEYS.map((k) => areas[k]).reduce((acc, a) => { a.tr.forEach((x) => { if (!acc.some((y) => y.planet === x.planet)) acc.push(x); }); return acc; }, []).slice(0, 3);
     areas.overall = { key: 'overall', S: meanS, parts: { N: sum(AREA_KEYS.map((k) => areas[k].parts.N)) / 9, D: sum(AREA_KEYS.map((k) => areas[k].parts.D)) / 9, T: sum(AREA_KEYS.map((k) => areas[k].parts.T)) / 9 }, pct: pctAll, label: labelOf(pctAll), natalLabel: null, dasha: overallDasha(ctx, period, start, end), tr: topTr, dl: [], best: [], caution: [] };
 
@@ -364,6 +368,21 @@
     const moonMid = ws.stats.Mo.mid;
     const result = { period, offset, start, end, reduced: ctx.reduced, areas, flags, tara: ws.tara, moon: { h: moonMid.hMoon, sign: moonMid.sign, fav: moonMid.fav }, events: [], day: null };
     if (opts && opts.lite) return result;                      // scores only (used to calibrate the labels)
+    // The running main period and sub-period in the middle of the window, when the sub-period ends and what follows
+    if (!ctx.reduced) {
+      const cur = E.periodAt(ctx.chart.dasha, Math.floor((start + end) / 2));
+      if (cur && cur.maha && cur.antar) {
+        const subs = E.subPeriods(cur.maha), i = subs.findIndex((x) => x.start === cur.antar.start);
+        const mi = ctx.chart.dasha.list.findIndex((x) => x.start === cur.maha.start);
+        const nextLord = subs[i + 1] ? subs[i + 1].lord : (ctx.chart.dasha.list[mi + 1] ? ctx.chart.dasha.list[mi + 1].lord : null);
+        result.dashaNow = {
+          maha: cur.maha.lord, antar: cur.antar.lord, antarEnd: cur.antar.end, next: nextLord,
+          qAntar: ctx.quality[cur.antar.lord], qNext: nextLord ? ctx.quality[nextLord] : null,
+        };
+        // does the coming sub-period belong to this very area (a significator or a ruler of it)?
+        for (const k of AREA_KEYS) areas[k].nextLinked = !!(nextLord && ctx.areas[k].related.has(nextLord));
+      }
+    }
     if (period === 'day') result.day = dayInfo(ctx, start);
     if (period !== 'day') {
       const ba = bestAndCaution(ctx, period, start, end);

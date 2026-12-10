@@ -185,16 +185,17 @@
     if (p.invest) blocks.push(ui(L, 'qaInvest'));
     const key = p.area;
     for (const per of periods) {
-      const out = O.periodOutlook(ctx, per, now, per === 'day' && !p.period ? 0 : p.offset);
-      const c = V.areaCard(L, out, key, zone);
+      const off = per === 'day' && !p.period ? 0 : p.offset;
+      const out = O.periodOutlook(ctx, per, now, off), nextOut = O.periodOutlook(ctx, per, now, (off || 0) + 1, { lite: true });
+      const c = V.areaCard(L, out, key, zone, nextOut);
       const head = ui(L, 'qaHead', { area: c.title, period: V.periodTitle(L, per) + ' (' + V.rangeText(L, out, zone) + ')', label: c.label });
-      const lines = [];
-      // keep it short: the area's own rating, the running periods and the two biggest transits; the Home tab has the rest
-      for (const l of c.lines.slice(0, 8)) lines.push('- ' + l);
+      // keep it short: what is happening, why, what to do (and when it can change if that was asked); the Home tab has the rest
+      const want = p.when ? ['now', 'why', 'can', 'do', 'when'] : ['now', 'why', 'can', 'do'];
+      const lines = c.sections.filter((s) => want.includes(s.id)).map((s) => '**' + s.title + ':** ' + s.text);
       const extra = [];
       if (c.best.length) extra.push('**' + c.bestTitle + ':** ' + c.best.join(', '));
       if (c.caution.length) extra.push('**' + c.cautionTitle + ':** ' + c.caution.join(', '));
-      blocks.push('**' + head + '**\n' + c.sentence + '\n' + c.exampleHead + ' ' + c.example + '\n' + lines.join('\n') + (extra.length ? '\n\n' + extra.join('\n') : ''));
+      blocks.push('**' + head + ' · ' + c.signalName + '**\n' + c.headline + '\n\n' + lines.join('\n\n') + (extra.length ? '\n\n' + extra.join('\n') : ''));
     }
     if (!p.period) blocks.push(ui(L, 'qaDefaultNote'));
     if (p.when && key !== 'overall') {

@@ -275,15 +275,21 @@
     return S.ctx;
   }
   const placeText = () => S.person.place || (S.person.lat.toFixed(2) + ', ' + S.person.lon.toFixed(2));
-  function meterEl(pct) { const m = h('div', { class: 'meter' }, h('i')); m.firstChild.style.setProperty('--w', pct + '%'); return m; }
+  function meterEl(pct, labelKey) { const m = h('div', { class: 'meter' + (labelKey ? ' m-' + labelKey : '') }, h('i')); m.firstChild.style.setProperty('--w', pct + '%'); return m; }
   function predCard(c, big) {
     const slots = [];
     if (c.best.length) slots.push(h('p', { class: 'slots good' }, h('strong', null, c.bestTitle + ': '), c.best.join(' · ')));
     if (c.caution.length) slots.push(h('p', { class: 'slots care' }, h('strong', null, c.cautionTitle + ': '), c.caution.join(' · ')));
-    return h('article', { class: 'card area pred' + (big ? ' pred-big' : ''), 'data-area': c.key },
+    // The analysis reads in short titled parts; "when it can change" and the optional remedy sit in a fold-out
+    const part = (s) => h('div', { class: 'sec sec-' + s.id + (s.id === 'can' ? ' example' : '') }, h('h4', null, s.title), h('p', null, s.text));
+    const main = c.sections.filter((s) => s.id !== 'when' && s.id !== 'rem'), more = c.sections.filter((s) => s.id === 'when' || s.id === 'rem');
+    return h('article', { class: 'card area pred tone-' + c.tone + (big ? ' pred-big' : ''), 'data-area': c.key },
       h('div', { class: 'area-head' }, h('h3', null, c.title), h('span', { class: 'badge b-' + c.labelKey }, c.label)),
-      meterEl(c.bar), h('p', null, c.sentence),
-      c.example ? h('div', { class: 'example' }, h('strong', null, c.exampleHead + ' '), c.example) : null, slots,
+      meterEl(c.bar, c.labelKey),
+      h('div', { class: 'signal sig-' + c.signal }, h('span', { class: 'sig-name' }, h('span', { 'aria-hidden': 'true' }, '●'.repeat(c.signalDots) + '○'.repeat(3 - c.signalDots) + ' '), c.signalName), h('span', { class: 'sig-why' }, c.signalWhy)),
+      h('p', { class: 'headline' }, c.headline),
+      h('div', { class: 'secs' }, main.map(part)), slots,
+      more.length ? h('details', { class: 'more', open: !!big }, h('summary', null, c.moreTitle), more.map(part)) : null,
       h('details', null, h('summary', null, t('oWhy')), h('ul', null, c.lines.map((l) => h('li', null, l))), h('p', { class: 'recent' }, t('xRecentCheck'))));
   }
   function renderHome() {
@@ -294,8 +300,8 @@
       return;
     }
     const L = S.lang, p = S.person, name = p.name || t('fNameDefault'), now = Date.now();
-    const raw = O.periodOutlook(outlookCtx(), S.homePeriod, now, 0);
-    const m = V.periodModel(L, raw, p.zone, placeText());
+    const raw = O.periodOutlook(outlookCtx(), S.homePeriod, now, 0), nextRaw = O.periodOutlook(outlookCtx(), S.homePeriod, now, 1, { lite: true });
+    const m = V.periodModel(L, raw, p.zone, placeText(), nextRaw);
     const ras = EX.rashi(L, S.chart, !!p.timeUnknown), mt = EX.moonToday(L, raw);
     S.homeDay = RD.fmtDate(now, p.zone);
     const seg = h('div', { class: 'seg seg-4', role: 'group', 'aria-label': t('oPeriodLabel') }, PERIOD_IDS.map((k) =>
@@ -837,7 +843,7 @@
   function buildReport() {
     const L = S.lang, p = S.person, c = S.chart, zone = p.zone, now = Date.now(), ctx = outlookCtx();
     const name = p.name || t('fNameDefault');
-    const models = {}; PERIOD_IDS.forEach((k) => { models[k] = V.periodModel(L, O.periodOutlook(ctx, k, now, 0), zone, placeText()); });
+    const models = {}; PERIOD_IDS.forEach((k) => { models[k] = V.periodModel(L, O.periodOutlook(ctx, k, now, 0), zone, placeText(), O.periodOutlook(ctx, k, now, 1, { lite: true })); });
     const keys = ['overall'].concat(O.AREA_KEYS);
     const tbl = (head, rows, cls) => h('table', { class: cls || null },
       h('thead', null, h('tr', null, head.map((x) => h('th', { scope: 'col' }, x)))),
@@ -856,6 +862,13 @@
       h('p', { class: 'rp-small' }, models.day.dayRows.map(([k, v]) => k + ': ' + v).join(' · ')),
       h('p', { class: 'rp-small' }, t('oNote')),
       h('p', { class: 'rp-small' }, t('rpDisclaimer')));
+
+    // the analysis behind the labels, period by period (what is happening, why, what it can look like, what to do, when it can change)
+    const detail = PERIOD_IDS.map((k) => h('section', { class: 'rp-break' },
+      h('h2', null, models[k].title + ' · ' + models[k].range),
+      [models[k].overall].concat(models[k].areas).map((card) => h('div', { class: 'rp-keep' },
+        h('h3', null, card.title + ' · ' + card.label + ' · ' + card.signalName), h('p', { class: 'rp-lead' }, card.headline),
+        card.sections.filter((s) => s.id !== 'rem').map((s) => h('p', { class: 'rp-small' }, h('strong', null, s.title + ': '), s.text))))));
 
     // page 2 onward: the chart behind the numbers
     const style = S.settings.chartStyle;
@@ -888,7 +901,7 @@
       EX.planetCards(L, c, !!p.timeUnknown).map((pc) => h('div', { class: 'rp-keep' }, h('h3', null, pc.head), h('ul', { class: 'rp-plain' }, pc.lines.map((l) => h('li', null, l))))),
       p.timeUnknown ? null : (() => { const tl = EX.timeline(L, c, now, zone); return tl.notes.length ? h('div', { class: 'rp-keep' }, h('h3', null, t('xSecNow')), h('ul', { class: 'rp-plain' }, tl.notes.map((l) => h('li', null, l)))) : null; })(),
       h('p', { class: 'rp-small' }, t('rpDisclaimer')));
-    return [page1, page2, page3, plain];
+    return [page1, detail, page2, page3, plain];
   }
   function printReport() {
     if (!S.chart) { toast(t('aNeedChart')); return; }

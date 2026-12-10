@@ -90,4 +90,38 @@ for (const L of LANGS) {
   const unk = RT.answer(L, C[0], { text: ASKS[L][2] || ASKS.en[2], nowMs: NOW, zone: ZONE, timeUnknown: true, ctx: O.makeCtx(C[0], { zone: ZONE, timeUnknown: true }) });
   check(unk.text, L + ' unknown-time answer');
 }
-console.log('explain: ' + texts + ' texts in 4 languages are complete; areas differ; events, Chandrashtama and key-free Ask pass');
+// The detailed analysis on every card: what is happening, why, what it can look like, what to do, when it can change
+let analysed = 0;
+for (const chart of C) for (const unk of [false, true]) {
+  const ctx = O.makeCtx(chart, { zone: ZONE, timeUnknown: unk });
+  for (const per of ['day', 'week', 'month', 'year']) for (const off of [0, 3]) {
+    const out = O.periodOutlook(ctx, per, NOW, off), next = O.periodOutlook(ctx, per, NOW, off + 1, { lite: true });
+    for (const L of LANGS) {
+      const m = V.periodModel(L, out, ZONE, 'X', next), cards = [m.overall].concat(m.areas);
+      for (const c of cards) {
+        analysed++;
+        check(c.headline, L + ' headline ' + c.key);
+        const ids = c.sections.map((s) => s.id);
+        assert(['now', 'why', 'can', 'do'].every((id) => ids.includes(id)), L + ' ' + per + ' ' + c.key + ' needs now, why, can and do: ' + ids);
+        assert.strictEqual(ids.includes('rem'), c.tone >= 1, 'the optional remedy appears only for mixed and testing phases');
+        c.sections.forEach((s) => { check(s.title, L + ' section title'); check(s.text, L + ' ' + c.key + ' ' + s.id); assert(s.text.length > 25, 'section text too short: ' + s.text); });
+        assert(c.bar >= 12 && c.bar <= 100, 'the meter is never empty: ' + c.bar);
+        assert(['strong', 'moderate', 'weak'].includes(c.signal) && c.signalDots === { strong: 3, moderate: 2, weak: 1 }[c.signal], 'signal level ' + c.signal);
+        check(c.signalName, L + ' signal name'); check(c.signalWhy, L + ' signal reason');
+        if (unk) assert.notStrictEqual(c.signal, 'strong', 'without a birth time the signal cannot be strong');
+        assert(c.sections.find((s) => s.id === 'can').text.startsWith(I.ui(L, 'aCanLead_' + c.signal)), 'the likely events start with how likely they are');
+        assert(!/guarantee|will definitely|certainly will/i.test(c.sections.map((s) => s.text).join(' ')) || L !== 'en', 'no promises');
+      }
+      // nine areas on one screen must not repeat each other's headline, what is happening, why, what to do or what it can look like
+      for (const id of ['headline', 'now', 'why', 'can', 'do']) {
+        const vals = m.areas.map((c) => (id === 'headline' ? c.headline : c.sections.find((s) => s.id === id).text));
+        assert.strictEqual(new Set(vals).size, vals.length, L + ' ' + per + ' ' + id + ' repeats between areas');
+      }
+      if (!unk && L === 'en') {
+        assert(cards.every((c) => c.sections.find((s) => s.id === 'when')), 'when it can change is given');
+        assert(/next window/i.test(m.overall.sections.find((s) => s.id === 'when').text), 'the next window is compared');
+      }
+    }
+  }
+}
+console.log('explain: ' + texts + ' texts in 4 languages are complete; areas differ; '+analysed+' analysed cards differ and have no gaps; events, Chandrashtama and key-free Ask pass');

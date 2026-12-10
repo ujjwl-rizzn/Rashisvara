@@ -425,5 +425,402 @@
     'Sab kuch isi device par rehta hai. Neeche se koi saved vyakti chunein, kisi aur ko jodein, ya jab chahein kundali mita dein.');
   K('nPickPerson', 'Show chart for', 'किसकी कुंडली देखें', 'কার কুণ্ডলী দেখবেন', 'Kiski kundali dekhein');
 
+
+  // ---- Detailed analysis on every prediction card ---------------------------------------------------------------
+  // Section titles
+  K('aSecNow', 'What is happening now', 'अभी क्या चल रहा है', 'এখন কী চলছে', 'Abhi kya chal raha hai');
+  K('aSecWhy', 'Why the phase looks like this', 'यह दौर ऐसा क्यों दिख रहा है', 'এই সময়টা এমন কেন দেখাচ্ছে', 'Yeh daur aisa kyon dikh raha hai');
+  K('aSecCan', 'What is likely to show up', 'क्या दिखने की संभावना है', 'কী দেখা যাওয়ার সম্ভাবনা আছে', 'Kya dikhne ki sambhavna hai');
+  K('aSecDo', 'What you can do', 'आप क्या कर सकते हैं', 'আপনি কী করতে পারেন', 'Aap kya kar sakte hain');
+  K('aSecWhen', 'When it can change', 'यह कब बदल सकता है', 'এটি কখন বদলাতে পারে', 'Yeh kab badal sakta hai');
+  K('aSecRem', 'Optional traditional remedy', 'वैकल्पिक पारंपरिक उपाय', 'ঐচ্ছিক ঐতিহ্যবাহী প্রতিকার', 'Vaikalpik paramparik upay');
+  K('aMoreSum', 'When it can change, and an optional remedy', 'यह कब बदल सकता है, और एक वैकल्पिक उपाय', 'কখন বদলাতে পারে, এবং একটি ঐচ্ছিক প্রতিকার', 'Kab badal sakta hai, aur ek vaikalpik upay');
+
+  // One-line headline for each area; each list is [supportive, mixed, testing]
+  K('aHead_career',
+    ['A supportive stretch for work: effort is more likely to be noticed and rewarded.', 'Work moves in fits and starts: some things flow, others need a second try.', 'Work feels heavy and slow right now; this is a time to consolidate, not to gamble.'],
+    ['काम के लिए सहयोगी दौर: मेहनत पर ध्यान जाने और उसका फल मिलने की संभावना ज़्यादा है।', 'काम रुक-रुककर चलता है: कुछ चीज़ें सहज होती हैं, कुछ को दूसरी कोशिश चाहिए।', 'काम अभी भारी और धीमा लग सकता है; यह समेटने और मज़बूत करने का समय है, जुआ खेलने का नहीं।'],
+    ['কাজের জন্য সহায়ক সময়: পরিশ্রম নজরে আসার ও ফল পাওয়ার সম্ভাবনা বেশি।', 'কাজ থেমে থেমে চলে: কিছু সহজে হয়, কিছুতে দ্বিতীয়বার চেষ্টা লাগে।', 'কাজ এখন ভারী ও ধীর লাগতে পারে; এটি গুছিয়ে নেওয়ার সময়, ঝুঁকি নেওয়ার নয়।'],
+    ['Kaam ke liye madadgaar daur: mehnat par dhyan jaane aur uska phal milne ki sambhavna zyada hai.', 'Kaam ruk-ruk kar chalta hai: kuch cheezein aasani se hoti hain, kuch ko dusri koshish chahiye.', 'Kaam abhi bhaari aur dheema lag sakta hai; yeh sametne aur majboot karne ka samay hai, jua khelne ka nahi.']);
+  K('aHead_wealth',
+    ['Money matters look steadier, with room for sensible gains and savings.', 'Income and spending pull in different directions; keep a close eye on both.', 'Money needs a careful hand now: expenses can outrun plans, so protect what you have.'],
+    ['पैसों के मामले अधिक स्थिर दिखते हैं; समझदारी से कमाई और बचत की गुंजाइश है।', 'आमदनी और खर्च अलग-अलग दिशा में खिंचते हैं; दोनों पर नज़र रखें।', 'अभी पैसों को सावधानी से सँभालना होगा: खर्च योजना से आगे निकल सकते हैं, इसलिए जो है उसे बचाएँ।'],
+    ['টাকাপয়সার দিক আরও স্থির দেখাচ্ছে; বুদ্ধিমানের মতো আয় ও সঞ্চয়ের সুযোগ আছে।', 'আয় ও খরচ আলাদা দিকে টানে; দুটোর ওপরই নজর রাখুন।', 'এখন টাকা সাবধানে সামলাতে হবে: খরচ পরিকল্পনা ছাড়িয়ে যেতে পারে, তাই যা আছে তা রক্ষা করুন।'],
+    ['Paison ke mamle zyada sthir dikhte hain; samajhdari se kamai aur bachat ki gunjaish hai.', 'Aamdani aur kharch alag-alag disha mein khinchte hain; dono par nazar rakhein.', 'Paison ko abhi saavdhani se sambhalna hoga: kharch yojana se aage nikal sakte hain, isliye jo hai use bachayein.']);
+  K('aHead_love',
+    ['Warmth and understanding come more easily in your close relationships.', 'Feelings run hot and cool in turns; clear, kind words keep things steady.', 'Emotions are sensitive now; misunderstandings are easy, so go slowly and listen more.'],
+    ['क़रीबी रिश्तों में अपनापन और समझ आसानी से आती है।', 'भावनाएँ कभी गर्म तो कभी ठंडी होती हैं; साफ़ और नरम शब्द बात को सँभाले रखते हैं।', 'भावनाएँ अभी संवेदनशील हैं; ग़लतफ़हमी आसानी से हो सकती है, इसलिए धीरे चलें और ज़्यादा सुनें।'],
+    ['কাছের সম্পর্কে আন্তরিকতা ও বোঝাপড়া সহজে আসে।', 'অনুভূতি কখনো গরম, কখনো ঠান্ডা হয়; পরিষ্কার ও নরম কথা সব স্থির রাখে।', 'অনুভূতি এখন সংবেদনশীল; ভুল বোঝাবুঝি সহজে হয়, তাই ধীরে চলুন ও বেশি শুনুন।'],
+    ['Kareebi rishton mein apnapan aur samajh aasani se aati hai.', 'Bhavnayein kabhi garam to kabhi thandi hoti hain; saaf aur narm shabd baat ko sambhale rakhte hain.', 'Bhavnayein abhi sanvedansheel hain; galatfehmi aasani se ho sakti hai, isliye dheere chalein aur zyada sunein.']);
+  K('aHead_marriage',
+    ['Partnership matters are well supported; promises and shared plans can move forward.', 'Partnership is a mixed picture: closeness on some days, distance or friction on others.', 'A partnership needs patience now; avoid big decisions and keep talks calm and honest.'],
+    ['साझेदारी के मामलों को अच्छा सहारा है; वादे और साझा योजनाएँ आगे बढ़ सकती हैं।', 'साझेदारी का मिला-जुला चित्र: कुछ दिन नज़दीकी, कुछ दिन दूरी या खटपट।', 'साझेदारी में अभी धैर्य चाहिए; बड़े फ़ैसलों से बचें और बातचीत शांत और सच्ची रखें।'],
+    ['সঙ্গীর সঙ্গে সম্পর্কের বিষয়ে ভালো সহায়তা আছে; প্রতিশ্রুতি ও যৌথ পরিকল্পনা এগোতে পারে।', 'সঙ্গীর সঙ্গে সম্পর্কের মিশ্র ছবি: কিছু দিন ঘনিষ্ঠতা, কিছু দিন দূরত্ব বা খিটিমিটি।', 'সঙ্গীর সঙ্গে সম্পর্কে এখন ধৈর্য দরকার; বড় সিদ্ধান্ত এড়ান এবং কথা শান্ত ও সৎ রাখুন।'],
+    ['Saajhedari ke mamlon ko achha sahara hai; vaade aur saajha yojanayein aage badh sakti hain.', 'Saajhedari ki mili-juli tasveer: kuch din nazdeeki, kuch din doori ya khatpat.', 'Saajhedari mein abhi dhairya chahiye; bade faislon se bachein aur baatcheet shaant aur sachchi rakhein.']);
+  K('aHead_family',
+    ['Home and family are a source of support; shared time and small gatherings go well.', 'Home life has both comfort and small frictions; patience with elders and relatives helps.', 'Family matters feel strained; try not to argue over small things and give people space.'],
+    ['घर और परिवार सहारा देते हैं; साथ बिताया समय और छोटे मेल-मिलाप अच्छे रहते हैं।', 'घर में सुकून भी है और छोटी खटपट भी; बड़ों और रिश्तेदारों के साथ धैर्य काम आता है।', 'पारिवारिक मामलों में खिंचाव लगता है; छोटी बातों पर बहस न करें और सबको थोड़ी जगह दें।'],
+    ['ঘর ও পরিবার সহায় হয়; একসঙ্গে সময় কাটানো ও ছোট মেলামেশা ভালো যায়।', 'ঘরে স্বস্তিও আছে, ছোটখাটো খিটিমিটিও; বড় ও আত্মীয়দের সঙ্গে ধৈর্য কাজে লাগে।', 'পারিবারিক ব্যাপারে টান লাগছে; ছোট কথায় তর্ক করবেন না এবং সবাইকে একটু জায়গা দিন।'],
+    ['Ghar aur parivar sahara dete hain; saath bitaya samay aur chhote mel-milap achhe rehte hain.', 'Ghar mein sukoon bhi hai aur chhoti khatpat bhi; bado aur rishtedaron ke saath dhairya kaam aata hai.', 'Parivar ke mamlon mein khinchav lagta hai; chhoti baton par behes na karein aur sabko thodi jagah dein.']);
+  K('aHead_health',
+    ['Energy and general wellbeing look good; a steady routine will make the most of it.', 'Energy rises and dips; regular sleep, food and rest matter more than usual.', 'Your body asks for extra care now: rest, routine, and a check-up if something lingers.'],
+    ['ऊर्जा और सामान्य सेहत अच्छी दिखती है; नियमित दिनचर्या इसका पूरा लाभ दिलाएगी।', 'ऊर्जा कभी बढ़ती है तो कभी घटती है; नींद, खाना और आराम का नियम हमेशा से ज़्यादा मायने रखता है।', 'शरीर को अभी अतिरिक्त देखभाल चाहिए: आराम, दिनचर्या, और कोई तकलीफ़ टिके तो जाँच।'],
+    ['শক্তি ও সাধারণ সুস্থতা ভালো দেখাচ্ছে; নিয়মিত রুটিন এর পুরো সুবিধা দেবে।', 'শক্তি কখনো বাড়ে, কখনো কমে; ঘুম, খাওয়া ও বিশ্রামের নিয়ম আগের চেয়ে বেশি জরুরি।', 'শরীরের এখন বাড়তি যত্ন দরকার: বিশ্রাম, রুটিন, আর কোনো সমস্যা থেকে গেলে পরীক্ষা।'],
+    ['Urja aur saamanya sehat achhi dikhti hai; niyamit dincharya iska poora laabh dilayegi.', 'Urja kabhi badhti hai to kabhi ghatti hai; neend, khana aur aaram ka niyam hamesha se zyada maayne rakhta hai.', 'Sharir ko abhi atirikt dekhbhal chahiye: aaram, dincharya, aur koi takleef tike to jaanch.']);
+  K('aHead_education',
+    ['Study and learning flow well; focus comes easier and effort turns into results.', 'Learning is uneven: some topics click quickly, others need repetition.', 'Concentration may be harder to hold; short, regular study beats long, tiring sessions.'],
+    ['पढ़ाई और सीखना अच्छा चलता है; ध्यान आसानी से लगता है और मेहनत नतीजों में बदलती है।', 'सीखना असमान है: कुछ विषय जल्दी बैठते हैं, कुछ को दोहराव चाहिए।', 'एकाग्रता टिकाना कठिन हो सकता है; लंबी थकाऊ बैठकों से छोटी नियमित पढ़ाई बेहतर है।'],
+    ['পড়াশোনা ও শেখা ভালো চলছে; মন বসানো সহজ এবং পরিশ্রম ফলে পরিণত হয়।', 'শেখা অসম: কিছু বিষয় তাড়াতাড়ি বসে যায়, কিছুতে পুনরাবৃত্তি লাগে।', 'মনোযোগ ধরে রাখা কঠিন হতে পারে; ক্লান্তিকর লম্বা বসার চেয়ে ছোট নিয়মিত পড়া ভালো।'],
+    ['Padhai aur seekhna achha chalta hai; dhyan aasani se lagta hai aur mehnat nateejon mein badalti hai.', 'Seekhna asamaan hai: kuch vishay jaldi baithte hain, kuch ko dohrav chahiye.', 'Ekagrata tikana kathin ho sakta hai; lambi thakane wali baithkon se chhoti niyamit padhai behtar hai.']);
+  K('aHead_foreign',
+    ['Travel and moves away from home are favoured; plans are more likely to work out.', 'Travel and away-from-home plans are mixed; check details and keep a backup.', 'Journeys and moves need extra checking now; delays and changes of plan are more likely.'],
+    ['यात्रा, दूरी और घर से बाहर जाने के लिए समय अनुकूल है; योजनाएँ बनने की संभावना ज़्यादा है।', 'यात्रा और बाहर जाने की योजनाएँ मिली-जुली हैं; ब्योरे जाँचें और विकल्प रखें।', 'यात्राओं और स्थान-परिवर्तन में अभी अतिरिक्त जाँच चाहिए; देरी और योजना बदलने की संभावना ज़्यादा है।'],
+    ['ভ্রমণ, দূরত্ব ও বাড়ির বাইরে যাওয়ার জন্য সময় অনুকূল; পরিকল্পনা সফল হওয়ার সম্ভাবনা বেশি।', 'ভ্রমণ ও বাইরে যাওয়ার পরিকল্পনা মিশ্র; খুঁটিনাটি যাচাই করুন এবং বিকল্প রাখুন।', 'যাত্রা ও স্থান বদলে এখন বাড়তি যাচাই দরকার; দেরি ও পরিকল্পনা বদলের সম্ভাবনা বেশি।'],
+    ['Yatra, doori aur ghar se bahar jaane ke liye samay anukool hai; yojanayein banne ki sambhavna zyada hai.', 'Yatra aur bahar jaane ki yojanayein mili-juli hain; byore jaanchein aur vikalp rakhein.', 'Yatraon aur sthan-parivartan mein abhi atirikt jaanch chahiye; deri aur yojana badalne ki sambhavna zyada hai.']);
+  K('aHead_spirituality',
+    ['A good time for faith, prayer and inner calm; quiet practice feels meaningful.', 'Inner calm comes and goes; a small daily practice keeps you steady.', 'The mind can feel restless or doubtful; simple routines and silence are your anchor.'],
+    ['आस्था, पूजा-पाठ और भीतरी शांति के लिए अच्छा समय; शांत साधना अर्थपूर्ण लगती है।', 'भीतरी शांति आती-जाती है; रोज़ का छोटा अभ्यास आपको स्थिर रखता है।', 'मन बेचैन या संशय में हो सकता है; सरल दिनचर्या और मौन आपका सहारा हैं।'],
+    ['বিশ্বাস, প্রার্থনা ও অন্তরের শান্তির জন্য ভালো সময়; শান্ত সাধনা অর্থপূর্ণ মনে হয়।', 'অন্তরের শান্তি আসে-যায়; রোজকার ছোট অভ্যাস আপনাকে স্থির রাখে।', 'মন অস্থির বা সন্দিহান হতে পারে; সরল রুটিন ও নীরবতাই আপনার ভরসা।'],
+    ['Aastha, pooja-paath aur andar ki shanti ke liye achha samay; shaant sadhna arthpoorn lagti hai.', 'Andar ki shanti aati-jaati hai; roz ka chhota abhyas aapko sthir rakhta hai.', 'Man bechain ya sanshay mein ho sakta hai; saral dincharya aur maun aapka sahara hain.']);
+  K('aHead_overall',
+    ['An encouraging phase for life in general: use the momentum for what matters most.', 'A mixed phase overall: good and slow stretches alternate, so plan with some margin.', 'A slower phase overall: it asks for patience and simple plans rather than big moves.'],
+    ['जीवन के लिए उत्साहजनक दौर: जो सबसे ज़रूरी है उसमें इस गति का उपयोग करें।', 'कुल मिलाकर मिला-जुला दौर: अच्छे और धीमे दौर बारी-बारी आते हैं, इसलिए कुछ गुंजाइश रखकर योजना बनाएँ।', 'कुल मिलाकर धीमा दौर: इसमें बड़े क़दमों से ज़्यादा धैर्य और सरल योजनाएँ काम आती हैं।'],
+    ['জীবনের জন্য উৎসাহজনক সময়: যা সবচেয়ে জরুরি তাতে এই গতি কাজে লাগান।', 'সব মিলিয়ে মিশ্র সময়: ভালো ও ধীর সময় পালা করে আসে, তাই কিছু ফাঁক রেখে পরিকল্পনা করুন।', 'সব মিলিয়ে ধীর সময়: বড় পদক্ষেপের চেয়ে ধৈর্য ও সরল পরিকল্পনা বেশি কাজে আসে।'],
+    ['Jeevan ke liye utsaahjanak daur: jo sabse zaroori hai usmein is gati ka upyog karein.', 'Kul milakar mila-jula daur: achhe aur dheeme daur baari-baari aate hain, isliye kuch gunjaish rakhkar yojana banayein.', 'Kul milakar dheema daur: ismein bade kadmon se zyada dhairya aur saral yojanayein kaam aati hain.']);
+
+  // What to do, for each area; each list is [supportive, mixed, testing]
+  K('aAct_career',
+    ['Take on the task you have been postponing, share your ideas with seniors, and apply or negotiate while the support lasts.', 'Finish pending work first, keep written records, and confirm promises before acting on them. Save big asks for the better days.', 'Do not quit, switch or confront anyone in haste. Finish what you have, sharpen one skill, and keep your seniors informed.'],
+    ['जिस काम को टाल रहे थे उसे उठाएँ, अपने विचार वरिष्ठों से साझा करें, और जब तक सहयोग है तब तक आवेदन या बातचीत करें।', 'पहले लंबित काम निपटाएँ, लिखित रिकॉर्ड रखें, और कोई वादा निभाने से पहले उसकी पुष्टि कर लें। बड़ी माँगें बेहतर दिनों के लिए रखें।', 'जल्दबाज़ी में नौकरी न छोड़ें, न बदलें और किसी से टकराव न लें। जो काम है उसे पूरा करें, एक कौशल निखारें और वरिष्ठों को सूचित रखें।'],
+    ['যে কাজটা পিছিয়ে রেখেছিলেন সেটা ধরুন, ঊর্ধ্বতনদের সঙ্গে ধারণা ভাগ করুন, এবং সহায়তা থাকতে থাকতে আবেদন বা আলোচনা করুন।', 'আগে বাকি কাজ শেষ করুন, লিখিত রেকর্ড রাখুন, এবং কোনো কথা রাখার আগে তা নিশ্চিত করে নিন। বড় দাবি ভালো দিনের জন্য রাখুন।', 'তাড়াহুড়ো করে চাকরি ছাড়বেন না, বদলাবেন না, কারও সঙ্গে সংঘাতেও যাবেন না। হাতের কাজ শেষ করুন, একটি দক্ষতা ঝালিয়ে নিন এবং ঊর্ধ্বতনদের জানিয়ে রাখুন।'],
+    ['Jis kaam ko taal rahe the use uthayein, apne vichar varishthon se saajha karein, aur jab tak sahyog hai tab tak aavedan ya baatcheet karein.', 'Pehle lambit kaam nipatayein, likhit record rakhein, aur koi vaada nibhane se pehle uski pushti kar lein. Badi maangein behtar dino ke liye rakhein.', 'Jaldbaazi mein naukri na chhodein, na badlein aur kisi se takraav na lein. Jo kaam hai use poora karein, ek kaushal nikharein aur varishthon ko soochit rakhein.']);
+  K('aAct_wealth',
+    ['Put part of any gain into savings or a long-term goal, and compare options before you invest.', 'Write down income and spending this week, delay non-essential purchases, and avoid lending without a clear return date.', 'Postpone big purchases, loans and risky investments. Cut one avoidable expense and keep an emergency amount aside.'],
+    ['किसी भी लाभ का एक हिस्सा बचत या लंबी अवधि के लक्ष्य में लगाएँ, और निवेश से पहले विकल्पों की तुलना करें।', 'इस हफ़्ते आमदनी और खर्च लिखें, ग़ैर-ज़रूरी ख़रीद टालें, और वापसी की साफ़ तारीख़ के बिना उधार न दें।', 'बड़ी ख़रीद, क़र्ज़ और जोखिम भरे निवेश टालें। एक टाला जा सकने वाला खर्च घटाएँ और आपात राशि अलग रखें।'],
+    ['যেকোনো লাভের একটি অংশ সঞ্চয়ে বা দীর্ঘমেয়াদি লক্ষ্যে রাখুন, এবং বিনিয়োগের আগে বিকল্প তুলনা করুন।', 'এই সপ্তাহে আয় ও খরচ লিখে রাখুন, অপ্রয়োজনীয় কেনাকাটা পিছিয়ে দিন, এবং ফেরতের স্পষ্ট তারিখ ছাড়া ধার দেবেন না।', 'বড় কেনাকাটা, ঋণ ও ঝুঁকিপূর্ণ বিনিয়োগ পিছিয়ে দিন। এড়ানো যায় এমন একটি খরচ কমান এবং জরুরি অবস্থার জন্য কিছু টাকা আলাদা রাখুন।'],
+    ['Kisi bhi laabh ka ek hissa bachat ya lambi avadhi ke lakshya mein lagayein, aur nivesh se pehle vikalpon ki tulna karein.', 'Is hafte aamdani aur kharch likhein, gair-zaroori kharidari taalein, aur wapsi ki saaf tareekh ke bina udhaar na dein.', 'Badi kharidari, karz aur jokhim bhare nivesh taalein. Ek taala ja sakne wala kharch ghatayein aur aapat raashi alag rakhein.']);
+  K('aAct_love',
+    ['Say the kind thing you have been holding back, and plan some time with the person you care about.', 'Choose a calm moment to talk, ask before you assume, and avoid replying while angry.', 'Do not start serious arguments or take big relationship decisions now; listen, wait a day before answering, and keep your messages kind.'],
+    ['जो अच्छी बात कहने से रुके थे वह कहें, और अपने प्रिय के साथ कुछ समय की योजना बनाएँ।', 'बात करने के लिए शांत पल चुनें, मान लेने से पहले पूछें, और ग़ुस्से में जवाब न दें।', 'अभी गंभीर बहस या रिश्ते का बड़ा फ़ैसला न करें; सुनें, जवाब देने से पहले एक दिन रुकें और संदेश नरम रखें।'],
+    ['যে ভালো কথাটা বলতে আটকে ছিলেন সেটা বলুন, এবং প্রিয়জনের সঙ্গে কিছু সময়ের পরিকল্পনা করুন।', 'কথা বলার জন্য শান্ত মুহূর্ত বেছে নিন, ধরে নেওয়ার আগে জিজ্ঞেস করুন, এবং রাগের মাথায় উত্তর দেবেন না।', 'এখন গুরুতর তর্ক বা সম্পর্কের বড় সিদ্ধান্ত নেবেন না; শুনুন, উত্তর দেওয়ার আগে একদিন অপেক্ষা করুন এবং বার্তা নরম রাখুন।'],
+    ['Jo achhi baat kehne se ruke the woh kahein, aur apne priya ke saath kuch samay ki yojana banayein.', 'Baat karne ke liye shaant pal chunein, maan lene se pehle poochhein, aur gusse mein jawab na dein.', 'Abhi gambhir behes ya rishte ka bada faisla na karein; sunein, jawab dene se pehle ek din rukein aur sandesh narm rakhein.']);
+  K('aAct_marriage',
+    ['Discuss shared plans openly; this is a good time to decide, as long as both sides are involved.', 'Keep conversations short and calm, share small tasks, and keep important talks for the better days.', 'Avoid ultimatums and big commitments. Spend simple time together, and let both sides cool off before you decide anything.'],
+    ['साझा योजनाओं पर खुलकर बात करें; फ़ैसला करने का अच्छा समय है, बशर्ते दोनों पक्ष शामिल हों।', 'बातचीत छोटी और शांत रखें, छोटे काम बाँट लें, और ज़रूरी बातें बेहतर दिनों के लिए रखें।', 'अल्टीमेटम और बड़े वादों से बचें। सरल समय साथ बिताएँ और कुछ तय करने से पहले दोनों को शांत होने दें।'],
+    ['যৌথ পরিকল্পনা নিয়ে খোলাখুলি কথা বলুন; সিদ্ধান্ত নেওয়ার ভালো সময়, যদি দুই পক্ষই থাকে।', 'কথা ছোট ও শান্ত রাখুন, ছোট কাজ ভাগ করে নিন, এবং জরুরি আলোচনা ভালো দিনের জন্য রাখুন।', 'চরমপত্র ও বড় প্রতিশ্রুতি এড়ান। সহজভাবে একসঙ্গে সময় কাটান, এবং কিছু ঠিক করার আগে দুজনকেই শান্ত হতে দিন।'],
+    ['Saajhi yojanaon par khulkar baat karein; faisla karne ka achha samay hai, bashart dono paksh shamil hon.', 'Baatcheet chhoti aur shaant rakhein, chhote kaam baant lein, aur zaroori baatein behtar dino ke liye rakhein.', 'Ultimatum aur bade vaadon se bachein. Saral samay saath bitayein aur kuch tay karne se pehle dono ko shaant hone dein.']);
+  K('aAct_family',
+    ['Visit or call relatives, plan a small family occasion, and ask elders for advice.', 'Keep your tone gentle at home, divide chores fairly, and do not carry old arguments into today.', 'Do not argue over small things; give each other space and speak only after you have calmed down. Show care through small actions.'],
+    ['रिश्तेदारों से मिलें या फ़ोन करें, कोई छोटा पारिवारिक आयोजन सोचें, और बड़ों से सलाह लें।', 'घर में लहजा नरम रखें, काम बराबर बाँटें, और पुरानी बहस आज में न लाएँ।', 'छोटी बातों पर बहस न करें; एक-दूसरे को जगह दें और शांत होकर ही बोलें। छोटे-छोटे कामों से परवाह दिखाएँ।'],
+    ['আত্মীয়দের সঙ্গে দেখা বা ফোন করুন, ছোট পারিবারিক অনুষ্ঠানের কথা ভাবুন, এবং বড়দের পরামর্শ নিন।', 'ঘরে কথার সুর নরম রাখুন, কাজ সমানভাবে ভাগ করুন, এবং পুরোনো তর্ক আজকে টেনে আনবেন না।', 'ছোট কথায় তর্ক করবেন না; একে অপরকে জায়গা দিন এবং শান্ত হয়ে তবেই বলুন। ছোট ছোট কাজে যত্ন দেখান।'],
+    ['Rishtedaron se milein ya phone karein, koi chhota parivarik aayojan sochein, aur bado se salah lein.', 'Ghar mein lehja narm rakhein, kaam barabar baant lein, aur purani behes aaj mein na laayein.', 'Chhoti baton par behes na karein; ek-dusre ko jagah dein aur shaant hokar hi bolein. Chhote-chhote kaamon se parwah dikhayein.']);
+  K('aAct_health',
+    ['Use the energy for a regular walk or exercise, and keep your sleep timing fixed.', 'Eat on time, sleep enough, drink water, and do not skip rest because you feel fine.', 'Rest more, avoid late nights and heavy food, and do not delay a check-up if a symptom stays. This is not medical advice; see a doctor for any health concern.'],
+    ['ऊर्जा को नियमित सैर या कसरत में लगाएँ और सोने का समय तय रखें।', 'समय पर खाएँ, पर्याप्त सोएँ, पानी पिएँ, और ठीक लगने पर भी आराम न छोड़ें।', 'ज़्यादा आराम करें, देर रात और भारी खाने से बचें, और लक्षण टिके तो जाँच न टालें। यह चिकित्सकीय सलाह नहीं है; किसी भी स्वास्थ्य चिंता के लिए डॉक्टर से मिलें।'],
+    ['শক্তিকে নিয়মিত হাঁটা বা ব্যায়ামে লাগান এবং ঘুমের সময় ঠিক রাখুন।', 'সময়মতো খান, যথেষ্ট ঘুমান, জল পান করুন, এবং ভালো লাগলেও বিশ্রাম বাদ দেবেন না।', 'বেশি বিশ্রাম নিন, রাত জাগা ও ভারী খাবার এড়ান, এবং উপসর্গ থেকে গেলে পরীক্ষা পিছিয়ে দেবেন না। এটি চিকিৎসা পরামর্শ নয়; স্বাস্থ্য নিয়ে কোনো দুশ্চিন্তায় ডাক্তার দেখান।'],
+    ['Urja ko niyamit sair ya kasrat mein lagayein aur sone ka samay tay rakhein.', 'Samay par khayein, paryapt soyein, paani peeyein, aur theek lagne par bhi aaram na chhodein.', 'Zyada aaram karein, der raat aur bhaari khane se bachein, aur lakshan tike to jaanch na taalein. Yeh chikitsakeey salah nahi hai; kisi bhi sehat chinta ke liye doctor se milein.']);
+  K('aAct_education',
+    ['Take the hardest topic first, and put tests or applications on the better days.', 'Revise the weak topics twice, take short breaks, and do not compare yourself with others.', 'Study in short blocks of 25 to 30 minutes, keep your phone away, and revise rather than start many new topics.'],
+    ['सबसे कठिन विषय पहले लें, और परीक्षा या आवेदन बेहतर दिनों में रखें।', 'कमज़ोर विषय दो बार दोहराएँ, छोटे ब्रेक लें और दूसरों से तुलना न करें।', 'पढ़ाई 25 से 30 मिनट के छोटे हिस्सों में करें, फ़ोन दूर रखें, और कई नए विषय शुरू करने के बजाय दोहराएँ।'],
+    ['সবচেয়ে কঠিন বিষয় আগে ধরুন, এবং পরীক্ষা বা আবেদন ভালো দিনে রাখুন।', 'দুর্বল বিষয় দুবার ঝালান, ছোট বিরতি নিন এবং অন্যদের সঙ্গে নিজেকে তুলনা করবেন না।', 'পড়া ২৫ থেকে ৩০ মিনিটের ছোট ভাগে করুন, ফোন দূরে রাখুন, এবং অনেক নতুন বিষয় শুরু না করে পুরোনোগুলো ঝালান।'],
+    ['Sabse kathin vishay pehle lein, aur pariksha ya aavedan behtar dino mein rakhein.', 'Kamzor vishay do baar dohrayein, chhote break lein aur dusron se tulna na karein.', 'Padhai 25 se 30 minute ke chhote hisson mein karein, phone door rakhein, aur kai naye vishay shuru karne ke bajay dohrayein.']);
+  K('aAct_foreign',
+    ['Apply, book or prepare documents now, while the support lasts.', 'Keep copies of documents, double-check dates and bookings, and keep a backup plan.', 'Postpone non-urgent trips and moves; if you must go, recheck tickets, visas and routes, and allow extra time.'],
+    ['अभी आवेदन करें, बुकिंग करें या काग़ज़ात तैयार करें, जब तक सहयोग है।', 'काग़ज़ों की प्रतियाँ रखें, तारीख़ें और बुकिंग दोबारा जाँचें, और वैकल्पिक योजना रखें।', 'ग़ैर-ज़रूरी यात्राएँ और स्थान-बदल टालें; जाना ही हो तो टिकट, वीज़ा और रास्ता फिर जाँचें और अतिरिक्त समय रखें।'],
+    ['এখনই আবেদন করুন, বুকিং করুন বা কাগজপত্র তৈরি করুন, সহায়তা থাকতে থাকতে।', 'কাগজের কপি রাখুন, তারিখ ও বুকিং আবার যাচাই করুন, এবং বিকল্প পরিকল্পনা রাখুন।', 'অপ্রয়োজনীয় ভ্রমণ ও স্থান বদল পিছিয়ে দিন; যেতেই হলে টিকিট, ভিসা ও পথ আবার দেখুন এবং বাড়তি সময় রাখুন।'],
+    ['Abhi aavedan karein, booking karein ya kaagzaat taiyaar karein, jab tak sahyog hai.', 'Kaagzon ki copy rakhein, tareekhein aur booking dobara jaanchein, aur vaikalpik yojana rakhein.', 'Gair-zaroori yatrayein aur sthan-badal taalein; jaana hi ho to ticket, visa aur raasta phir jaanchein aur atirikt samay rakhein.']);
+  K('aAct_spirituality',
+    ['Set a fixed time for prayer, reading or meditation and keep it for a few weeks.', 'Start with just five quiet minutes a day and extend them slowly.', 'Do not force long practices. Take a few minutes of silence or a gentle walk, and talk to someone you trust.'],
+    ['पूजा, पाठ या ध्यान के लिए एक निश्चित समय रखें और कुछ हफ़्ते उसे निभाएँ।', 'रोज़ सिर्फ़ पाँच शांत मिनट से शुरू करें और धीरे-धीरे बढ़ाएँ।', 'लंबी साधना ज़बरदस्ती न करें। कुछ मिनट मौन या हल्की सैर लें, और किसी भरोसेमंद व्यक्ति से बात करें।'],
+    ['পূজা, পাঠ বা ধ্যানের জন্য একটি নির্দিষ্ট সময় রাখুন এবং কয়েক সপ্তাহ তা মেনে চলুন।', 'রোজ মাত্র পাঁচ মিনিট নীরবতা দিয়ে শুরু করুন এবং ধীরে ধীরে বাড়ান।', 'জোর করে দীর্ঘ সাধনা করবেন না। কয়েক মিনিট নীরবতা বা হালকা হাঁটা নিন, এবং বিশ্বাসী কারও সঙ্গে কথা বলুন।'],
+    ['Pooja, paath ya dhyan ke liye ek nishchit samay rakhein aur kuch hafte use nibhayein.', 'Roz sirf paanch shaant minute se shuru karein aur dheere-dheere badhayein.', 'Lambi sadhna zabardasti na karein. Kuch minute maun ya halki sair lein, aur kisi bharosemand vyakti se baat karein.']);
+  K('aAct_overall',
+    ['Start what matters most while the support lasts, and still keep a margin for surprises.', 'Plan with margin, do important things on the better days, and keep the cautious days light.', 'Keep plans simple, avoid big risks and big arguments, and wait for a better window before big steps.'],
+    ['जो सबसे ज़रूरी है उसे समर्थन रहते शुरू करें, फिर भी अप्रत्याशित के लिए गुंजाइश रखें।', 'गुंजाइश रखकर योजना बनाएँ, ज़रूरी काम बेहतर दिनों में करें और सावधानी वाले दिन हल्के रखें।', 'योजनाएँ सरल रखें, बड़े जोखिम और बड़ी बहस से बचें, और बड़े क़दमों के लिए बेहतर अवधि का इंतज़ार करें।'],
+    ['সমর্থন থাকতে থাকতে যা সবচেয়ে জরুরি তা শুরু করুন, তবু অপ্রত্যাশিতের জন্য কিছু ফাঁক রাখুন।', 'ফাঁক রেখে পরিকল্পনা করুন, জরুরি কাজ ভালো দিনে করুন এবং সতর্কতার দিনগুলো হালকা রাখুন।', 'পরিকল্পনা সরল রাখুন, বড় ঝুঁকি ও বড় তর্ক এড়ান, এবং বড় পদক্ষেপের জন্য ভালো সময়ের অপেক্ষা করুন।'],
+    ['Jo sabse zaroori hai use samarthan rehte shuru karein, phir bhi aprataashit ke liye gunjaish rakhein.', 'Gunjaish rakhkar yojana banayein, zaroori kaam behtar dino mein karein aur saavdhani wale din halke rakhein.', 'Yojanayein saral rakhein, bade jokhim aur badi behes se bachein, aur bade kadmon ke liye behtar avadhi ka intezaar karein.']);
+
+  // Optional, free, traditional remedies, one per planet (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu).
+  // They are habits and kindness, never a purchase.
+  K('aRem',
+    ['offer a little water to the morning sun, keep a regular wake-up time, and show respect to your father or a senior person.', 'spend a few quiet minutes in the evening, drink enough water, keep a steady sleep routine, and be kind to your mother or an elder woman.', 'do some brisk exercise or physical work, avoid acting in anger, and help a brother, sister or friend with a practical task. Tuesday is its day.', 'tidy your notes and papers, speak honestly and clearly, and read or learn something new. Wednesday is its day.', 'respect your teachers and elders, share knowledge or food freely, and keep a small learning habit. Thursday is its day.', 'keep your living space clean and pleasant, appreciate your partner or close friends, and enjoy music or art. Friday is its day.', 'help someone who works hard (a helper, cleaner or labourer), keep a disciplined routine, and keep your promises. Saturday is its day.', 'avoid shortcuts, rumours and deals that sound too good to be true, and cut down late-night screen time.', 'spend a few minutes in silence or meditation, simplify one area of your life, and let go of one thing you no longer need.'],
+    ['सुबह के सूर्य को थोड़ा जल अर्पित करें, उठने का समय नियमित रखें, और पिता या किसी बड़े का सम्मान करें।', 'शाम को कुछ शांत मिनट बिताएँ, पर्याप्त पानी पिएँ, नींद का नियम रखें और माँ या किसी बुज़ुर्ग महिला के प्रति स्नेह रखें।', 'थोड़ी तेज़ कसरत या शारीरिक काम करें, ग़ुस्से में कुछ न करें, और भाई-बहन या मित्र के किसी व्यावहारिक काम में मदद करें। मंगलवार इसका दिन है।', 'अपने नोट्स और काग़ज़ व्यवस्थित करें, ईमानदारी और स्पष्टता से बोलें, और कुछ नया पढ़ें या सीखें। बुधवार इसका दिन है।', 'शिक्षकों और बड़ों का सम्मान करें, ज्ञान या भोजन खुलकर बाँटें, और सीखने की छोटी आदत रखें। गुरुवार इसका दिन है।', 'रहने की जगह साफ़ और सुखद रखें, जीवनसाथी या क़रीबी मित्रों की सराहना करें, और संगीत या कला का आनंद लें। शुक्रवार इसका दिन है।', 'मेहनत करने वाले (सहायक, सफ़ाईकर्मी या मज़दूर) की मदद करें, अनुशासित दिनचर्या रखें और अपने वादे निभाएँ। शनिवार इसका दिन है।', 'शॉर्टकट, अफ़वाहों और बहुत अच्छे लगने वाले सौदों से बचें, और रात में स्क्रीन का समय घटाएँ।', 'कुछ मिनट मौन या ध्यान में बिताएँ, जीवन के एक क्षेत्र को सरल करें और एक ऐसी चीज़ छोड़ दें जिसकी अब ज़रूरत नहीं।'],
+    ['সকালের সূর্যকে একটু জল দিন, ওঠার সময় নিয়মিত রাখুন, এবং বাবা বা কোনো গুরুজনকে সম্মান করুন।', 'সন্ধ্যায় কয়েক মিনিট শান্ত থাকুন, যথেষ্ট জল পান করুন, ঘুমের নিয়ম রাখুন এবং মা বা কোনো প্রবীণ নারীর প্রতি স্নেহশীল থাকুন।', 'কিছুটা দ্রুত ব্যায়াম বা শারীরিক কাজ করুন, রাগের মাথায় কিছু করবেন না, এবং ভাই-বোন বা বন্ধুকে কোনো বাস্তব কাজে সাহায্য করুন। মঙ্গলবার এর দিন।', 'নিজের নোট ও কাগজপত্র গুছিয়ে রাখুন, সৎ ও স্পষ্টভাবে কথা বলুন, এবং নতুন কিছু পড়ুন বা শিখুন। বুধবার এর দিন।', 'শিক্ষক ও বড়দের সম্মান করুন, জ্ঞান বা খাবার খোলা মনে ভাগ করুন, এবং শেখার একটি ছোট অভ্যাস রাখুন। বৃহস্পতিবার এর দিন।', 'থাকার জায়গা পরিষ্কার ও সুন্দর রাখুন, সঙ্গী বা কাছের বন্ধুদের প্রশংসা করুন, এবং গান বা শিল্প উপভোগ করুন। শুক্রবার এর দিন।', 'যাঁরা পরিশ্রম করেন (সহায়ক, পরিচ্ছন্নতাকর্মী বা শ্রমিক) তাঁদের সাহায্য করুন, নিয়মিত রুটিন রাখুন এবং কথা রাখুন। শনিবার এর দিন।', 'শর্টকাট, গুজব ও বেশি ভালো শোনানো লেনদেন এড়ান, এবং রাতে স্ক্রিনে সময় কমান।', 'কয়েক মিনিট নীরবতা বা ধ্যানে কাটান, জীবনের একটি দিক সরল করুন এবং আর প্রয়োজন নেই এমন একটি জিনিস ছেড়ে দিন।'],
+    ['Subah ke surya ko thoda jal arpit karein, uthne ka samay niyamit rakhein, aur pita ya kisi bade ka samman karein.', 'Shaam ko kuch shaant minute bitayein, paryapt paani peeyein, neend ka niyam rakhein aur maa ya kisi buzurg mahila ke prati sneh rakhein.', 'Thodi tez kasrat ya sharirik kaam karein, gusse mein kuch na karein, aur bhai-behen ya mitra ke kisi vyavaharik kaam mein madad karein. Mangalvaar iska din hai.', 'Apne notes aur kaagaz vyavasthit karein, imaandari aur spashtata se bolein, aur kuch naya padhein ya seekhein. Budhvaar iska din hai.', 'Shikshakon aur bado ka samman karein, gyaan ya bhojan khulkar baantein, aur seekhne ki chhoti aadat rakhein. Guruvaar iska din hai.', 'Rehne ki jagah saaf aur sukhad rakhein, jeevansathi ya kareebi mitron ki sarahna karein, aur sangeet ya kala ka anand lein. Shukravaar iska din hai.', 'Mehnat karne wale (sahayak, safai karmi ya mazdoor) ki madad karein, anushasit dincharya rakhein aur apne vaade nibhayein. Shanivaar iska din hai.', 'Shortcut, afwahon aur bahut achhe lagne wale saudon se bachein, aur raat mein screen ka samay ghatayein.', 'Kuch minute maun ya dhyan mein bitayein, jeevan ke ek kshetra ko saral karein aur ek aisi cheez chhod dein jiski ab zaroorat nahi.']);
+  K('aRemWrap',
+    'If you wish to follow a traditional remedy for {planet}: {remedy} These are optional customs for peace of mind. No expensive gem, ritual or payment is needed, and nobody should ask you for money for them.',
+    'यदि आप {planet} के लिए कोई पारंपरिक उपाय अपनाना चाहें: {remedy} ये मन की शांति के लिए वैकल्पिक रीतियाँ हैं। किसी महँगे रत्न, अनुष्ठान या भुगतान की ज़रूरत नहीं है, और इनके नाम पर किसी को आपसे पैसे नहीं माँगने चाहिए।',
+    'আপনি যদি {planet}-এর জন্য কোনো ঐতিহ্যবাহী প্রতিকার মানতে চান: {remedy} এগুলি মনের শান্তির জন্য ঐচ্ছিক রীতি। দামি রত্ন, আচার বা অর্থের প্রয়োজন নেই, এবং এর নামে কারও আপনার কাছে টাকা চাওয়া উচিত নয়।',
+    'Agar aap {planet} ke liye koi paramparik upay apnana chahein: {remedy} Yeh mann ki shanti ke liye vaikalpik reetiyan hain. Kisi mehnge ratna, anushthan ya bhugtan ki zaroorat nahi hai, aur inke naam par kisi ko aapse paise nahi maangne chahiye.');
+
+  // Birth chart base (strong/good, middling, weak) set against the present phase (supportive, mixed, testing).
+  // Index = base * 3 + phase.
+  K('aPersp',
+    ['Your birth chart is naturally supportive of {theme}, and the present phase adds to it, so this is one of your better times.',
+      'Your birth chart is naturally supportive of {theme}; the present phase is only mixed, so the underlying strength is still there.',
+      'Your birth chart is basically supportive of {theme}, so this is a temporary phase and not a lasting condition; it should ease as the periods change.',
+      'Your birth chart gives {theme} an average base, and the present phase lifts it above that.',
+      'Both your birth chart and the present phase are middling for {theme}, so steady effort matters more than luck.',
+      'Your birth chart gives {theme} an average base and the present phase is pulling it down, so the dip is felt more than usual.',
+      'Your birth chart is not naturally strong for {theme}, but the present phase helps, which makes this a good time to build habits that last.',
+      'Your birth chart asks for more effort in {theme} and the present phase is only average, so consistent small steps work best.',
+      'Your birth chart and the present phase both make {theme} harder, so progress will be gradual; patience and routine matter more than speed.'],
+    ['आपकी जन्म कुंडली स्वाभाविक रूप से {theme} के अनुकूल है और मौजूदा दौर उसे और बल देता है, इसलिए यह आपके बेहतर समयों में से एक है।',
+      'आपकी जन्म कुंडली स्वाभाविक रूप से {theme} के अनुकूल है; मौजूदा दौर केवल मिला-जुला है, इसलिए भीतर की मज़बूती बनी हुई है।',
+      'आपकी जन्म कुंडली मूल रूप से {theme} के अनुकूल है, इसलिए यह अस्थायी दौर है, स्थायी स्थिति नहीं; कालखंड बदलने पर यह हल्का होना चाहिए।',
+      'आपकी जन्म कुंडली {theme} को औसत आधार देती है और मौजूदा दौर उसे उससे ऊपर उठाता है।',
+      'आपकी जन्म कुंडली और मौजूदा दौर दोनों {theme} के लिए औसत हैं, इसलिए भाग्य से ज़्यादा लगातार प्रयास मायने रखता है।',
+      'जन्म कुंडली {theme} को औसत आधार देती है और मौजूदा दौर उसे नीचे खींच रहा है, इसलिए गिरावट सामान्य से ज़्यादा महसूस होती है।',
+      'आपकी जन्म कुंडली {theme} के लिए स्वाभाविक रूप से मज़बूत नहीं है, पर मौजूदा दौर साथ देता है, इसलिए यह टिकाऊ आदतें बनाने का अच्छा समय है।',
+      'आपकी जन्म कुंडली में {theme} के लिए ज़्यादा प्रयास चाहिए और मौजूदा दौर केवल औसत है, इसलिए लगातार छोटे क़दम सबसे अच्छे रहते हैं।',
+      'आपकी जन्म कुंडली और मौजूदा दौर दोनों {theme} को कठिन बनाते हैं, इसलिए प्रगति धीरे-धीरे होगी; गति से ज़्यादा धैर्य और दिनचर्या मायने रखती है।'],
+    ['আপনার জন্মকুণ্ডলী স্বাভাবিকভাবেই {theme}-এর অনুকূল এবং বর্তমান সময় তাতে আরও জোর দেয়, তাই এটি আপনার ভালো সময়গুলোর একটি।',
+      'আপনার জন্মকুণ্ডলী স্বাভাবিকভাবেই {theme}-এর অনুকূল; বর্তমান সময় কেবল মিশ্র, তাই ভেতরের শক্তি এখনও আছে।',
+      'আপনার জন্মকুণ্ডলী মূলত {theme}-এর অনুকূল, তাই এটি সাময়িক সময়, স্থায়ী অবস্থা নয়; সময়কাল বদলালে এটি হালকা হওয়ার কথা।',
+      'আপনার জন্মকুণ্ডলী {theme}-কে গড়পড়তা ভিত দেয় এবং বর্তমান সময় তাকে তার ওপরে তোলে।',
+      'আপনার জন্মকুণ্ডলী ও বর্তমান সময় দুটোই {theme}-এর জন্য মাঝারি, তাই ভাগ্যের চেয়ে নিয়মিত চেষ্টা বেশি কাজে আসে।',
+      'জন্মকুণ্ডলী {theme}-কে গড়পড়তা ভিত দেয় এবং বর্তমান সময় তাকে নিচে টানছে, তাই পতনটি স্বাভাবিকের চেয়ে বেশি অনুভূত হয়।',
+      'আপনার জন্মকুণ্ডলী {theme}-এর জন্য স্বভাবত শক্তিশালী নয়, কিন্তু বর্তমান সময় সাহায্য করে, তাই স্থায়ী অভ্যাস গড়ার এটি ভালো সময়।',
+      'আপনার জন্মকুণ্ডলীতে {theme}-এর জন্য বেশি চেষ্টা লাগে এবং বর্তমান সময় কেবল মাঝারি, তাই নিয়মিত ছোট পদক্ষেপই সবচেয়ে ভালো।',
+      'আপনার জন্মকুণ্ডলী ও বর্তমান সময় দুটোই {theme}-কে কঠিন করে, তাই অগ্রগতি ধীরে হবে; গতির চেয়ে ধৈর্য ও রুটিন বেশি জরুরি।'],
+    ['Aapki janm kundali swabhavik roop se {theme} ke anukool hai aur maujooda daur use aur bal deta hai, isliye yeh aapke behtar samayon mein se ek hai.',
+      'Aapki janm kundali swabhavik roop se {theme} ke anukool hai; maujooda daur sirf mila-jula hai, isliye andar ki majbooti bani hui hai.',
+      'Aapki janm kundali mool roop se {theme} ke anukool hai, isliye yeh asthayi daur hai, sthayi sthiti nahi; kaalkhand badalne par yeh halka hona chahiye.',
+      'Aapki janm kundali {theme} ko ausat aadhar deti hai aur maujooda daur use usse upar uthata hai.',
+      'Aapki janm kundali aur maujooda daur dono {theme} ke liye ausat hain, isliye bhaagya se zyada lagataar prayas maayne rakhta hai.',
+      'Janm kundali {theme} ko ausat aadhar deti hai aur maujooda daur use neeche kheench raha hai, isliye giravat saamanya se zyada mehsoos hoti hai.',
+      'Aapki janm kundali {theme} ke liye swabhavik roop se majboot nahi hai, par maujooda daur saath deta hai, isliye yeh tikaoo aadatein banane ka achha samay hai.',
+      'Aapki janm kundali mein {theme} ke liye zyada prayas chahiye aur maujooda daur sirf ausat hai, isliye lagataar chhote kadam sabse achhe rehte hain.',
+      'Aapki janm kundali aur maujooda daur dono {theme} ko kathin banate hain, isliye pragati dheere-dheere hogi; gati se zyada dhairya aur dincharya maayne rakhti hai.']);
+
+  // Why: the three parts of the score and which one matters most
+  K('aCompN', 'the basic strength of your birth chart for {theme}', 'आपकी जन्म कुंडली में {theme} की मूल मज़बूती', 'আপনার জন্মকুণ্ডলীতে {theme}-এর মূল শক্তি', 'aapki janm kundali mein {theme} ki mool majbooti');
+  K('aCompD', 'your running life periods (dasha)', 'आपके चल रहे जीवन-कालखंड (दशा)', 'আপনার চলমান জীবনের সময়কাল (দশা)', 'aapke chal rahe jeevan-kaalkhand (dasha)');
+  K('aCompT', 'the way the planets are moving now (transits)', 'ग्रहों की वर्तमान चाल (गोचर)', 'গ্রহদের বর্তমান চলন (গোচর)', 'grahon ki vartaman chaal (gochar)');
+  K('aWhyUp',
+    'Main support: {comp}. This is lifting {theme} more than anything else right now.',
+    'मुख्य सहारा: {comp}। यही अभी {theme} को सबसे ज़्यादा ऊपर उठा रहा है।',
+    'মূল সহায়: {comp}। এটিই এখন {theme}-কে সবচেয়ে বেশি ওপরে তুলছে।',
+    'Mukhya sahara: {comp}. Yahi abhi {theme} ko sabse zyada upar utha raha hai.');
+  K('aWhyDown',
+    'Main reason: {comp}. This is weighing on {theme} more than anything else, which is why the phase feels this way.',
+    'मुख्य कारण: {comp}। यही {theme} को सबसे ज़्यादा नीचे खींच रहा है, और इसी वजह से यह दौर ऐसा लग रहा है।',
+    'মূল কারণ: {comp}। এটিই {theme}-কে সবচেয়ে বেশি নিচে টানছে, আর সেই জন্যই সময়টা এমন লাগছে।',
+    'Mukhya kaaran: {comp}. Yahi {theme} ko sabse zyada neeche kheench raha hai, aur isi wajah se yeh daur aisa lag raha hai.');
+  K('aWhyMix',
+    'Helping: {good}. Holding back: {bad}. That balance is why the result for {theme} lands in the middle.',
+    'साथ दे रहा है: {good}। रोक रहा है: {bad}। इसी संतुलन से {theme} का नतीजा बीच में आता है।',
+    'সহায়ক: {good}। বাধা: {bad}। এই ভারসাম্যের কারণেই {theme}-এর ফল মাঝামাঝি থাকে।',
+    'Saath de raha hai: {good}. Rok raha hai: {bad}. Isi santulan se {theme} ka nateeja beech mein aata hai.');
+  K('aWhyWeak',
+    'Weakest part: {comp}. It gives {theme} the least support here, which is why this phase ranks lower than usual.',
+    'सबसे कमज़ोर पक्ष: {comp}। यही यहाँ {theme} को सबसे कम सहारा देता है, इसीलिए यह दौर सामान्य से नीचे आँका गया है।',
+    'সবচেয়ে দুর্বল দিক: {comp}। এটিই এখানে {theme}-কে সবচেয়ে কম সহায়তা দেয়, তাই এই সময়কে সাধারণের চেয়ে নিচে ধরা হয়েছে।',
+    'Sabse kamzor pehlu: {comp}. Yahi yahan {theme} ko sabse kam sahara deta hai, isiliye yeh daur saamanya se neeche aanka gaya hai.');
+  K('aWhyBest',
+    'Strongest part: {comp}. It gives {theme} the most support here, which is why this phase ranks higher than usual.',
+    'सबसे मज़बूत पक्ष: {comp}। यही यहाँ {theme} को सबसे ज़्यादा सहारा देता है, इसीलिए यह दौर सामान्य से ऊपर आँका गया है।',
+    'সবচেয়ে শক্তিশালী দিক: {comp}। এটিই এখানে {theme}-কে সবচেয়ে বেশি সহায়তা দেয়, তাই এই সময়কে সাধারণের চেয়ে ওপরে ধরা হয়েছে।',
+    'Sabse majboot pehlu: {comp}. Yahi yahan {theme} ko sabse zyada sahara deta hai, isiliye yeh daur saamanya se upar aanka gaya hai.');
+  K('aWhyBut', 'Still helping: {comp}. That is why the dip is not deeper.', 'फिर भी साथ दे रहा है: {comp}। इसी वजह से गिरावट और गहरी नहीं है।', 'তবু সহায়ক: {comp}। সেই জন্যই পতন আরও গভীর নয়।', 'Phir bhi saath de raha hai: {comp}. Isi wajah se giravat aur gehri nahi hai.');
+  K('aWhyCaveat', 'Less helpful: {comp}. Keep your expectations realistic.', 'कम मददगार: {comp}। अपेक्षाएँ यथार्थवादी रखें।', 'কম সহায়ক: {comp}। প্রত্যাশা বাস্তবসম্মত রাখুন।', 'Kam madadgaar: {comp}. Apni apekshayein vyavaharik rakhein.');
+  K('aWhyReduced',
+    'Your birth time is unknown, so only the planets moving from your Moon sign are used here. Treat this as a rough guide.',
+    'आपका जन्म समय अज्ञात है, इसलिए यहाँ केवल चंद्र राशि से ग्रहों की चाल ली गई है। इसे मोटा मार्गदर्शन मानें।',
+    'আপনার জন্মসময় অজানা, তাই এখানে শুধু চন্দ্ররাশি থেকে গ্রহদের চলন ধরা হয়েছে। এটিকে মোটামুটি দিকনির্দেশ ভাবুন।',
+    'Aapka janm samay gyaat nahi hai, isliye yahan sirf chandra rashi se grahon ki chaal li gayi hai. Ise mota margdarshan maanein.');
+
+  // Now: the running dasha and the transit that matters most
+  K('aNowDasha',
+    'You are running the {maha} main period and the {antar} sub-period, which lasts until {end}.',
+    'आपकी {maha} महादशा और {antar} अंतर्दशा चल रही है, जो {end} तक है।',
+    'আপনার {maha} মহাদশা ও {antar} অন্তর্দশা চলছে, যা {end} পর্যন্ত।',
+    'Aapki {maha} mahadasha aur {antar} antardasha chal rahi hai, jo {end} tak hai.');
+  K('aNowLink_good',
+    '{planet} is tied to {theme} and sits well in your chart, so it supports this area.',
+    '{planet} का संबंध {theme} से है और वह आपकी कुंडली में अच्छी स्थिति में है, इसलिए इस क्षेत्र को सहारा देता है।',
+    '{planet}-এর সম্পর্ক {theme}-এর সঙ্গে এবং সে আপনার কুণ্ডলীতে ভালো অবস্থানে, তাই এই ক্ষেত্রকে সহায়তা করে।',
+    '{planet} ka sambandh {theme} se hai aur woh aapki kundali mein achhi sthiti mein hai, isliye is kshetra ko sahara deta hai.');
+  K('aNowLink_bad',
+    '{planet} is tied to {theme} but sits uncomfortably in your chart, so results here come slowly and need more effort.',
+    '{planet} का संबंध {theme} से है पर वह आपकी कुंडली में असहज स्थिति में है, इसलिए यहाँ परिणाम धीरे और ज़्यादा प्रयास से आते हैं।',
+    '{planet}-এর সম্পর্ক {theme}-এর সঙ্গে, কিন্তু সে আপনার কুণ্ডলীতে অস্বস্তিকর অবস্থানে, তাই এখানে ফল ধীরে ও বেশি চেষ্টায় আসে।',
+    '{planet} ka sambandh {theme} se hai par woh aapki kundali mein asahaj sthiti mein hai, isliye yahan parinaam dheere aur zyada prayas se aate hain.');
+  K('aNowLink_mid',
+    '{planet} is tied to {theme} and is neither strong nor weak in your chart, so it neither helps nor blocks much.',
+    '{planet} का संबंध {theme} से है और वह आपकी कुंडली में न मज़बूत है न कमज़ोर, इसलिए न ज़्यादा मदद करता है न रोकता है।',
+    '{planet}-এর সম্পর্ক {theme}-এর সঙ্গে এবং সে আপনার কুণ্ডলীতে না শক্তিশালী না দুর্বল, তাই খুব বেশি সাহায্যও করে না, বাধাও দেয় না।',
+    '{planet} ka sambandh {theme} se hai aur woh aapki kundali mein na majboot hai na kamzor, isliye na zyada madad karta hai na rokta hai.');
+  K('aNowLink_none',
+    '{planet} is not directly tied to {theme}, so this period works only in the background here.',
+    '{planet} का सीधा संबंध {theme} से नहीं है, इसलिए यह कालखंड यहाँ केवल पृष्ठभूमि में काम करता है।',
+    '{planet}-এর সরাসরি সম্পর্ক {theme}-এর সঙ্গে নেই, তাই এই সময়কাল এখানে কেবল পেছনে কাজ করে।',
+    '{planet} ka seedha sambandh {theme} se nahi hai, isliye yeh kaalkhand yahan sirf prishthbhoomi mein kaam karta hai.');
+  K('aNowAll_good',
+    '{planet} sits well in your chart, so these periods help life in general.',
+    '{planet} आपकी कुंडली में अच्छी स्थिति में है, इसलिए ये कालखंड जीवन को सामान्यतः सहारा देते हैं।',
+    '{planet} আপনার কুণ্ডলীতে ভালো অবস্থানে, তাই এই সময়কাল সামগ্রিকভাবে জীবনকে সহায়তা করে।',
+    '{planet} aapki kundali mein achhi sthiti mein hai, isliye yeh kaalkhand jeevan ko saamanyatah sahara dete hain.');
+  K('aNowAll_bad',
+    '{planet} sits uncomfortably in your chart, so these periods ask for more effort and patience in general.',
+    '{planet} आपकी कुंडली में असहज स्थिति में है, इसलिए ये कालखंड सामान्यतः ज़्यादा प्रयास और धैर्य माँगते हैं।',
+    '{planet} আপনার কুণ্ডলীতে অস্বস্তিকর অবস্থানে, তাই এই সময়কাল সাধারণভাবে বেশি চেষ্টা ও ধৈর্য চায়।',
+    '{planet} aapki kundali mein asahaj sthiti mein hai, isliye yeh kaalkhand saamanyatah zyada prayas aur dhairya maangte hain.');
+  K('aNowAll_mid',
+    '{planet} is neither strong nor weak in your chart, so these periods are fairly neutral.',
+    '{planet} आपकी कुंडली में न मज़बूत है न कमज़ोर, इसलिए ये कालखंड काफ़ी तटस्थ हैं।',
+    '{planet} আপনার কুণ্ডলীতে না শক্তিশালী না দুর্বল, তাই এই সময়কাল মোটামুটি নিরপেক্ষ।',
+    '{planet} aapki kundali mein na majboot hai na kamzor, isliye yeh kaalkhand kaafi tatasth hain.');
+  K('aNowTrGood',
+    '{planet} ({sig}) is moving through house {h} counted from your Moon, a position that helps {theme}.',
+    '{planet} ({sig}) चंद्रमा से गिनने पर भाव {h} में गोचर कर रहा है, जो {theme} के लिए सहायक स्थिति है।',
+    '{planet} ({sig}) চাঁদ থেকে গণনায় {h} নম্বর ভাবে গোচর করছে, যা {theme}-এর জন্য সহায়ক অবস্থান।',
+    '{planet} ({sig}) chandrama se ginne par bhaav {h} mein gochar kar raha hai, jo {theme} ke liye sahayak sthiti hai.');
+  K('aNowTrBad',
+    '{planet} ({sig}) is moving through house {h} counted from your Moon, a position that presses on {theme}.',
+    '{planet} ({sig}) चंद्रमा से गिनने पर भाव {h} में गोचर कर रहा है, जो {theme} पर दबाव डालने वाली स्थिति है।',
+    '{planet} ({sig}) চাঁদ থেকে গণনায় {h} নম্বর ভাবে গোচর করছে, যা {theme}-এর ওপর চাপ ফেলে এমন অবস্থান।',
+    '{planet} ({sig}) chandrama se ginne par bhaav {h} mein gochar kar raha hai, jo {theme} par dabav daalne wali sthiti hai.');
+  K('aNowTrMid',
+    '{planet} ({sig}) is moving through house {h} counted from your Moon, a position that matters for {theme} without strongly helping or hurting it.',
+    '{planet} ({sig}) चंद्रमा से गिनने पर भाव {h} में गोचर कर रहा है, जो {theme} के लिए मायने रखती है पर न ज़्यादा मदद करती है न नुक़सान।',
+    '{planet} ({sig}) চাঁদ থেকে গণনায় {h} নম্বর ভাবে গোচর করছে, যা {theme}-এর জন্য গুরুত্বপূর্ণ, কিন্তু খুব সাহায্য বা ক্ষতি করে না।',
+    '{planet} ({sig}) chandrama se ginne par bhaav {h} mein gochar kar raha hai, jo {theme} ke liye maayne rakhti hai par na zyada madad karti hai na nuksan.');
+  K('aNowFlags', 'Also active in this window: {list}', 'इस अवधि में यह भी सक्रिय है: {list}', 'এই সময়ে আরও সক্রিয়: {list}', 'Is avadhi mein yeh bhi sakriya hai: {list}');
+
+  // When: the next window, the end of the running sub-period, and a planet changing sign
+  K('aWhenDashaUp',
+    'The {antar} sub-period lasts until {end}. After it comes {next}, which sits more comfortably in your chart, so things may feel easier.',
+    '{antar} अंतर्दशा {end} तक है। उसके बाद {next} आती है, जो आपकी कुंडली में ज़्यादा सहज स्थिति में है, इसलिए चीज़ें आसान लग सकती हैं।',
+    '{antar} অন্তর্দশা {end} পর্যন্ত। এরপর {next} আসে, যা আপনার কুণ্ডলীতে বেশি স্বচ্ছন্দ অবস্থানে, তাই সবকিছু সহজ লাগতে পারে।',
+    '{antar} antardasha {end} tak hai. Uske baad {next} aati hai, jo aapki kundali mein zyada sahaj sthiti mein hai, isliye cheezein aasaan lag sakti hain.');
+  K('aWhenDashaDown',
+    'The {antar} sub-period lasts until {end}. After it comes {next}, which sits less comfortably in your chart, so keep your good habits going.',
+    '{antar} अंतर्दशा {end} तक है। उसके बाद {next} आती है, जो आपकी कुंडली में कम सहज स्थिति में है, इसलिए अच्छी आदतें बनाए रखें।',
+    '{antar} অন্তর্দশা {end} পর্যন্ত। এরপর {next} আসে, যা আপনার কুণ্ডলীতে কম স্বচ্ছন্দ অবস্থানে, তাই ভালো অভ্যাস চালিয়ে যান।',
+    '{antar} antardasha {end} tak hai. Uske baad {next} aati hai, jo aapki kundali mein kam sahaj sthiti mein hai, isliye achhi aadatein banaye rakhein.');
+  K('aWhenDashaSame',
+    'The {antar} sub-period lasts until {end}. After it comes {next}, with a similar feel.',
+    '{antar} अंतर्दशा {end} तक है। उसके बाद {next} आती है, जिसका अनुभव लगभग वैसा ही रहेगा।',
+    '{antar} অন্তর্দশা {end} পর্যন্ত। এরপর {next} আসে, যার অনুভূতি প্রায় একই থাকবে।',
+    '{antar} antardasha {end} tak hai. Uske baad {next} aati hai, jiska anubhav lagbhag waisa hi rahega.');
+  K('aWhenIngress',
+    '{planet} changes sign on {date} and moves into house {h} from your Moon ({fav}), which shifts the feel of this phase.',
+    '{planet} {date} को राशि बदलकर चंद्रमा से भाव {h} में जाता है ({fav}), जिससे इस दौर का स्वर बदलता है।',
+    '{planet} {date} তারিখে রাশি বদলে চাঁদ থেকে {h} নম্বর ভাবে যায় ({fav}), যা এই সময়ের সুর বদলে দেয়।',
+    '{planet} {date} ko rashi badalkar chandrama se bhaav {h} mein jaata hai ({fav}), jisse is daur ka swar badalta hai.');
+
+
+  // Second wording for the "why" sentences (a card picks one by its position, so neighbouring cards do not read the same)
+  K('aWhyUpB', '{comp} is the biggest help for {theme} at the moment.', '{comp} इस समय {theme} के लिए सबसे बड़ी मदद है।', '{comp} এই মুহূর্তে {theme}-এর জন্য সবচেয়ে বড় সাহায্য।', '{comp} is samay {theme} ke liye sabse badi madad hai.');
+  K('aWhyDownB', 'The biggest drag on {theme} comes from {comp}.', '{theme} को सबसे ज़्यादा रोकने वाला पक्ष है: {comp}।', '{theme}-কে সবচেয়ে বেশি আটকে রাখছে: {comp}।', '{theme} ko sabse zyada rokne wala pehlu hai: {comp}.');
+  K('aWhyMixB',
+    'Pulling up: {good}. Pulling down: {bad}. Together they keep {theme} in the middle.',
+    'ऊपर खींचने वाला पक्ष: {good}। नीचे खींचने वाला पक्ष: {bad}। दोनों मिलकर {theme} को बीच में रखते हैं।',
+    'ওপরে টানা দিক: {good}। নিচে টানা দিক: {bad}। দুটো মিলে {theme}-কে মাঝামাঝি রাখে।',
+    'Upar kheenchne wala pehlu: {good}. Neeche kheenchne wala pehlu: {bad}. Dono milkar {theme} ko beech mein rakhte hain.');
+  K('aPerspB',
+    ['Your birth chart already favours {theme}, and the planets of this phase back it up, which makes this one of your stronger windows.',
+      'The foundation your birth chart gives {theme} is good; this phase is only average, so expect steady rather than spectacular results.',
+      'The foundation in your birth chart for {theme} is sound, so the present difficulty is passing and is not a sign that something is wrong with it.',
+      'Your birth chart sets an average base for {theme}, and the current phase gives it an extra push.',
+      'Your birth chart and this phase both sit near the middle for {theme}, so your own habits decide much of the outcome.',
+      'The base in your birth chart for {theme} is only average, so the present pressure is felt more sharply than it would otherwise be.',
+      'Your birth chart asks for extra effort in {theme}, but this phase is on your side, so what you start now has a better chance to last.',
+      'Your birth chart makes {theme} a place for patient effort, and this phase gives no extra push, so small steady steps work best.',
+      'Your birth chart and this phase both lean against {theme}, so expect slow progress; a steady routine and patience are your best tools.'],
+    ['आपकी जन्म कुंडली पहले से {theme} के पक्ष में है और इस दौर के ग्रह उसका साथ देते हैं, इसलिए यह आपके मज़बूत समयों में से एक है।',
+      'आपकी जन्म कुंडली {theme} को अच्छी नींव देती है; यह दौर केवल औसत है, इसलिए शानदार नहीं बल्कि स्थिर नतीजे मानकर चलें।',
+      'आपकी कुंडली में {theme} की नींव ठीक है, इसलिए मौजूदा कठिनाई गुज़र जाने वाली है, यह इस बात का संकेत नहीं कि कहीं कुछ ग़लत है।',
+      'आपकी जन्म कुंडली {theme} के लिए औसत आधार बनाती है और मौजूदा दौर उसे अतिरिक्त बल देता है।',
+      'आपकी जन्म कुंडली और यह दौर दोनों {theme} के लिए बीच के आसपास हैं, इसलिए नतीजे का बड़ा हिस्सा आपकी अपनी आदतों पर निर्भर है।',
+      'आपकी कुंडली में {theme} का आधार केवल औसत है, इसलिए मौजूदा दबाव अन्यथा से ज़्यादा तेज़ महसूस होता है।',
+      'आपकी जन्म कुंडली {theme} में अतिरिक्त प्रयास माँगती है, पर यह दौर आपके साथ है, इसलिए अभी जो शुरू करेंगे उसके टिकने की संभावना बेहतर है।',
+      'आपकी जन्म कुंडली {theme} को धैर्य से प्रयास करने की जगह बनाती है और यह दौर कोई अतिरिक्त बल नहीं देता, इसलिए छोटे स्थिर क़दम सबसे अच्छे हैं।',
+      'आपकी जन्म कुंडली और यह दौर दोनों {theme} के विपरीत झुकते हैं, इसलिए धीमी प्रगति मानकर चलें; स्थिर दिनचर्या और धैर्य आपके सबसे अच्छे साधन हैं।'],
+    ['আপনার জন্মকুণ্ডলী আগে থেকেই {theme}-এর পক্ষে এবং এই সময়ের গ্রহগুলি তাকে সমর্থন করে, তাই এটি আপনার শক্তিশালী সময়গুলোর একটি।',
+      'আপনার জন্মকুণ্ডলী {theme}-কে ভালো ভিত দেয়; এই সময় কেবল মাঝারি, তাই চমকপ্রদ নয়, স্থির ফল আশা করুন।',
+      'আপনার কুণ্ডলীতে {theme}-এর ভিত ঠিকই আছে, তাই বর্তমান কঠিন সময় কেটে যাবে; এটি কিছু ভুল হওয়ার ইঙ্গিত নয়।',
+      'আপনার জন্মকুণ্ডলী {theme}-এর জন্য গড়পড়তা ভিত তৈরি করে এবং বর্তমান সময় তাকে বাড়তি ধাক্কা দেয়।',
+      'আপনার জন্মকুণ্ডলী ও এই সময় দুটোই {theme}-এর জন্য মাঝামাঝির কাছাকাছি, তাই ফলের বড় অংশ আপনার নিজের অভ্যাসের ওপর নির্ভর করে।',
+      'আপনার কুণ্ডলীতে {theme}-এর ভিত কেবল গড়পড়তা, তাই বর্তমান চাপ অন্যথার চেয়ে বেশি তীব্র লাগে।',
+      'আপনার জন্মকুণ্ডলী {theme}-এ বাড়তি চেষ্টা চায়, কিন্তু এই সময় আপনার পক্ষে, তাই এখন যা শুরু করবেন তার টিকে থাকার সম্ভাবনা ভালো।',
+      'আপনার জন্মকুণ্ডলী {theme}-কে ধৈর্যের চেষ্টার জায়গা করেছে এবং এই সময় বাড়তি ধাক্কা দেয় না, তাই ছোট স্থির পদক্ষেপই সবচেয়ে ভালো।',
+      'আপনার জন্মকুণ্ডলী ও এই সময় দুটোই {theme}-এর বিপক্ষে ঝুঁকে, তাই ধীর অগ্রগতি আশা করুন; স্থির রুটিন ও ধৈর্যই আপনার সেরা সম্বল।'],
+    ['Aapki janm kundali pehle se hi {theme} ke paksh mein hai aur is daur ke graha uska saath dete hain, isliye yeh aapke majboot samayon mein se ek hai.',
+      'Aapki janm kundali {theme} ko achhi neev deti hai; yeh daur sirf ausat hai, isliye shaandaar nahi balki sthir nateeje maankar chalein.',
+      'Aapki kundali mein {theme} ki neev theek hai, isliye maujooda kathinai guzar jaane wali hai, yeh is baat ka sanket nahi ki kahin kuch galat hai.',
+      'Aapki janm kundali {theme} ke liye ausat aadhar banati hai aur maujooda daur use atirikt bal deta hai.',
+      'Aapki janm kundali aur yeh daur dono {theme} ke liye beech ke aaspaas hain, isliye nateeje ka bada hissa aapki apni aadaton par nirbhar hai.',
+      'Aapki kundali mein {theme} ka aadhar sirf ausat hai, isliye maujooda dabav anyatha se zyada tez mehsoos hota hai.',
+      'Aapki janm kundali {theme} mein atirikt prayas maangti hai, par yeh daur aapke saath hai, isliye abhi jo shuru karenge uske tikne ki sambhavna behtar hai.',
+      'Aapki janm kundali {theme} ko dhairya se prayas karne ki jagah banati hai aur yeh daur koi atirikt bal nahi deta, isliye chhote sthir kadam sabse achhe hain.',
+      'Aapki janm kundali aur yeh daur dono {theme} ke viparit jhukte hain, isliye dheemi pragati maankar chalein; sthir dincharya aur dhairya aapke sabse achhe saadhan hain.']);
+  K('aRemSee',
+    'The same optional customs given for {planet} on an earlier card apply here too; there is nothing new to add.',
+    'पहले के कार्ड में {planet} के लिए बताए वैकल्पिक नियम यहाँ भी लागू होते हैं; इसमें कुछ नया जोड़ने को नहीं है।',
+    'আগের কার্ডে {planet}-এর জন্য বলা ঐচ্ছিক রীতিগুলো এখানেও প্রযোজ্য; নতুন কিছু যোগ করার নেই।',
+    'Pehle ke card mein {planet} ke liye bataye vaikalpik niyam yahan bhi lagu hote hain; ismein kuch naya jodne ko nahi hai.');
+  // When the sub-period after the running one is tied to this very area
+  K('aWhenAreaUp',
+    'When the {antar} sub-period ends on {end}, {next} begins. It is tied to {theme} and sits comfortably in your chart, which should help this area.',
+    '{antar} अंतर्दशा {end} को समाप्त होने पर {next} शुरू होती है। उसका संबंध {theme} से है और वह आपकी कुंडली में सहज स्थिति में है, जिससे इस क्षेत्र को मदद मिलनी चाहिए।',
+    '{antar} অন্তর্দশা {end} তারিখে শেষ হলে {next} শুরু হয়। এর সম্পর্ক {theme}-এর সঙ্গে এবং সে আপনার কুণ্ডলীতে স্বচ্ছন্দ অবস্থানে, তাই এই ক্ষেত্র সাহায্য পাওয়ার কথা।',
+    '{antar} antardasha {end} ko samapt hone par {next} shuru hoti hai. Uska sambandh {theme} se hai aur woh aapki kundali mein sahaj sthiti mein hai, jisse is kshetra ko madad milni chahiye.');
+  K('aWhenAreaDown',
+    'When the {antar} sub-period ends on {end}, {next} begins. It is tied to {theme} but sits less comfortably in your chart, so this area may need extra care then.',
+    '{antar} अंतर्दशा {end} को समाप्त होने पर {next} शुरू होती है। उसका संबंध {theme} से है पर वह आपकी कुंडली में कम सहज स्थिति में है, इसलिए तब इस क्षेत्र में अतिरिक्त सावधानी लग सकती है।',
+    '{antar} অন্তর্দশা {end} তারিখে শেষ হলে {next} শুরু হয়। এর সম্পর্ক {theme}-এর সঙ্গে, কিন্তু সে আপনার কুণ্ডলীতে কম স্বচ্ছন্দ অবস্থানে, তাই তখন এই ক্ষেত্রে বাড়তি সতর্কতা লাগতে পারে।',
+    '{antar} antardasha {end} ko samapt hone par {next} shuru hoti hai. Uska sambandh {theme} se hai par woh aapki kundali mein kam sahaj sthiti mein hai, isliye tab is kshetra mein atirikt saavdhani lag sakti hai.');
+  K('aWhenAreaMid',
+    'When the {antar} sub-period ends on {end}, {next} begins. It is tied to {theme} and has a neutral effect in your chart, so expect no sharp change.',
+    '{antar} अंतर्दशा {end} को समाप्त होने पर {next} शुरू होती है। उसका संबंध {theme} से है और वह आपकी कुंडली में तटस्थ असर रखती है, इसलिए किसी तीखे बदलाव की अपेक्षा न करें।',
+    '{antar} অন্তর্দশা {end} তারিখে শেষ হলে {next} শুরু হয়। এর সম্পর্ক {theme}-এর সঙ্গে এবং আপনার কুণ্ডলীতে তার প্রভাব নিরপেক্ষ, তাই তীব্র বদলের আশা করবেন না।',
+    '{antar} antardasha {end} ko samapt hone par {next} shuru hoti hai. Uska sambandh {theme} se hai aur woh aapki kundali mein tatasth asar rakhti hai, isliye kisi teekhe badlav ki apeksha na karein.');
+  // The next window compared with this one
+  K('aWhenNext_up0', 'The next window ({when}) looks even better, at "{label}", so the good run should continue.', 'अगली अवधि ({when}) और भी बेहतर दिखती है, "{label}" पर, इसलिए अच्छा दौर जारी रहना चाहिए।', 'পরের সময় ({when}) আরও ভালো দেখাচ্ছে, "{label}" স্তরে, তাই ভালো সময় চলতে থাকার কথা।', 'Agli avadhi ({when}) aur bhi behtar dikhti hai, "{label}" par, isliye achha daur jaari rehna chahiye.');
+  K('aWhenNext_up', 'The next window ({when}) looks easier: {theme} is expected to reach "{label}", so the pressure should start to lift.', 'अगली अवधि ({when}) आसान दिखती है: {theme} के "{label}" तक पहुँचने की संभावना है, इसलिए दबाव घटना शुरू होना चाहिए।', 'পরের সময় ({when}) সহজ দেখাচ্ছে: {theme} "{label}" স্তরে পৌঁছোতে পারে, তাই চাপ কমতে শুরু করার কথা।', 'Agli avadhi ({when}) aasaan dikhti hai: {theme} ke "{label}" tak pahunchne ki sambhavna hai, isliye dabav ghatna shuru hona chahiye.');
+  K('aWhenNext_down', 'The next window ({when}) looks weaker, at "{label}", so make good use of this one.', 'अगली अवधि ({when}) कमज़ोर दिखती है, "{label}" पर, इसलिए इस अवधि का अच्छा उपयोग करें।', 'পরের সময় ({when}) দুর্বল দেখাচ্ছে, "{label}" স্তরে, তাই এই সময়টা ভালোভাবে কাজে লাগান।', 'Agli avadhi ({when}) kamzor dikhti hai, "{label}" par, isliye is avadhi ka achha upyog karein.');
+  K('aWhenNext_same0', 'The next window ({when}) looks equally supportive, at "{label}", so the good run is likely to continue.', 'अगली अवधि ({when}) उतनी ही सहयोगी दिखती है, "{label}" पर, इसलिए अच्छा दौर जारी रहने की संभावना है।', 'পরের সময় ({when}) সমান সহায়ক দেখাচ্ছে, "{label}" স্তরে, তাই ভালো সময় চলতে থাকার সম্ভাবনা।', 'Agli avadhi ({when}) utni hi sahyogi dikhti hai, "{label}" par, isliye achha daur jaari rehne ki sambhavna hai.');
+  K('aWhenNext_same1', 'The next window ({when}) is also "{label}", so expect a similar mix of easy and slow stretches.', 'अगली अवधि ({when}) भी "{label}" है, इसलिए आसान और धीमे दौर का वैसा ही मिश्रण मानकर चलें।', 'পরের সময়ও ({when}) "{label}", তাই সহজ ও ধীর সময়ের একই রকম মিশ্রণ আশা করুন।', 'Agli avadhi ({when}) bhi "{label}" hai, isliye aasaan aur dheeme daur ka waisa hi mishran maankar chalein.');
+  K('aWhenNext_same2', 'The next window ({when}) is still "{label}", so the slow phase may continue a little longer; use the time to prepare rather than push.', 'अगली अवधि ({when}) में भी "{label}" बना रह सकता है, इसलिए धीमा दौर थोड़ा और चल सकता है; ज़ोर लगाने के बजाय तैयारी में समय लगाएँ।', 'পরের সময়েও ({when}) "{label}" থাকতে পারে, তাই ধীর সময় আরও কিছুদিন চলতে পারে; জোর না করে প্রস্তুতিতে সময় দিন।', 'Agli avadhi ({when}) mein bhi "{label}" bana reh sakta hai, isliye dheema daur thoda aur chal sakta hai; zor lagane ke bajay taiyaari mein samay lagayein.');
+
+
+  // How sure the reading is: how many of the three parts (birth chart, running periods, planet movements) point the same way
+  K('aCanLead_strong', 'Most likely:', 'सबसे संभावित:', 'সবচেয়ে সম্ভাব্য:', 'Sabse sambhavit:');
+  K('aCanLead_moderate', 'Likely:', 'संभावित:', 'সম্ভাব্য:', 'Sambhavit:');
+  K('aCanLead_weak', 'Possible:', 'संभव:', 'সম্ভব:', 'Sambhav:');
+  K('aSigName', ['Strong signal', 'Moderate signal', 'Weak signal'], ['मज़बूत संकेत', 'मध्यम संकेत', 'कमज़ोर संकेत'], ['শক্তিশালী সংকেত', 'মাঝারি সংকেত', 'দুর্বল সংকেত'], ['Majboot sanket', 'Madhyam sanket', 'Kamzor sanket']);
+  K('aSigWhy_strong',
+    'Your birth chart, your running periods and the planet movements all point the same way, so this reading is clear.',
+    'आपकी जन्म कुंडली, चल रहे कालखंड और ग्रहों की चाल तीनों एक ही दिशा में हैं, इसलिए यह पढ़त साफ़ है।',
+    'আপনার জন্মকুণ্ডলী, চলমান সময়কাল ও গ্রহদের চলন তিনটিই একই দিকে, তাই এই পাঠ স্পষ্ট।',
+    'Aapki janm kundali, chal rahe kaalkhand aur grahon ki chaal teeno ek hi disha mein hain, isliye yeh padhat saaf hai.');
+  K('aSigWhy_moderate',
+    'Two of the three parts of the picture point this way, so the reading is fairly clear.',
+    'तीन में से दो हिस्से इसी दिशा में हैं, इसलिए यह पढ़त काफ़ी साफ़ है।',
+    'তিনটির মধ্যে দুটি অংশ এই দিকে, তাই এই পাঠ মোটামুটি স্পষ্ট।',
+    'Teen mein se do hisse isi disha mein hain, isliye yeh padhat kaafi saaf hai.');
+  K('aSigWhy_weak_mixed',
+    'The parts of the picture pull in different directions, so treat this as a loose guide.',
+    'तस्वीर के हिस्से अलग-अलग दिशाओं में खिंच रहे हैं, इसलिए इसे मोटा मार्गदर्शन मानें।',
+    'ছবির অংশগুলো আলাদা দিকে টানছে, তাই এটিকে মোটামুটি দিকনির্দেশ ভাবুন।',
+    'Tasveer ke hisse alag-alag dishaon mein khinch rahe hain, isliye ise mota margdarshan maanein.');
+  K('aSigWhy_weak',
+    'Only one part of the picture points this way, so treat this as a loose guide.',
+    'तस्वीर का केवल एक हिस्सा इस दिशा में है, इसलिए इसे मोटा मार्गदर्शन मानें।',
+    'ছবির কেবল একটি অংশ এই দিকে, তাই এটিকে মোটামুটি দিকনির্দেশ ভাবুন।',
+    'Tasveer ka sirf ek hissa is disha mein hai, isliye ise mota margdarshan maanein.');
+  K('aSigWhy_calm',
+    'The parts of the picture are all fairly quiet, so a middle result is what to expect.',
+    'तस्वीर के सभी हिस्से काफ़ी शांत हैं, इसलिए बीच का नतीजा अपेक्षित है।',
+    'ছবির সব অংশ মোটামুটি শান্ত, তাই মাঝামাঝি ফল প্রত্যাশিত।',
+    'Tasveer ke sabhi hisse kaafi shaant hain, isliye beech ka nateeja apekshit hai.');
+  K('aSigWhy_reduced',
+    'The birth time is unknown, so only planet movements are used and the signal cannot be strong.',
+    'जन्म समय अज्ञात है, इसलिए केवल ग्रहों की चाल ली गई है और संकेत मज़बूत नहीं हो सकता।',
+    'জন্মসময় অজানা, তাই শুধু গ্রহদের চলন ধরা হয়েছে এবং সংকেত শক্তিশালী হতে পারে না।',
+    'Janm samay gyaat nahi hai, isliye sirf grahon ki chaal li gayi hai aur sanket majboot nahi ho sakta.');
+
   for (const lang of LANGS) Object.assign(I.T[lang].ui, X[lang]);
 });

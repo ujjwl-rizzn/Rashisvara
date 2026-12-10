@@ -88,8 +88,130 @@
     return RD.fmtDate(slot.t, zone) + ' - ' + RD.fmtDate(slot.end - 1000, zone);
   }
 
+  // ---- Detailed analysis of one area: what is happening, why, what it can look like, what to do, when it can change ----
+  const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+  const RANK = { challenging: 0, mixed: 1, good: 2, strong: 3 };
+  const toneOf = (label) => (label === 'strong' || label === 'good' ? 0 : label === 'mixed' ? 1 : 2);
+  const qWord = (q) => (q >= 0.2 ? 'good' : q <= -0.2 ? 'bad' : 'mid');
+  const clean = (t) => String(t).replace(/\s+/g, ' ').trim();
+
+  function nowText(L, out, key, a, theme) {
+    const parts = [], isAll = key === 'overall', dn = out.dashaNow;
+    if (dn) {
+      if (isAll) parts.push(ui(L, 'aNowDasha', { maha: n.planet(L, dn.maha), antar: n.planet(L, dn.antar), end: RD.fmtDate(dn.antarEnd - 1000, out.zone || 'UTC') }));
+      const d = a.dasha || [];
+      const lead = isAll ? (d.find((x) => x.level === 'antar') || d[0]) : (d.find((x) => x.linked) || d.find((x) => x.level === 'antar') || d[0]);
+      if (lead) {
+        const who = n.planet(L, lead.planet) + ' (' + n.level(L, lead.level) + ')', qw = qWord(lead.q);
+        parts.push(isAll ? ui(L, 'aNowAll_' + qw, { planet: who }) : ui(L, lead.linked ? 'aNowLink_' + qw : 'aNowLink_none', { planet: who, theme }));
+      }
+    }
+    const trSentence = (x) => ui(L, 'aNowTr' + (x.good > 0 ? 'Good' : x.good < 0 ? 'Bad' : 'Mid'), { planet: n.planet(L, x.planet), sig: n.planetSig(L, x.planet), h: x.hMoon, theme });
+    const t0 = (a.tr || [])[0];
+    if (t0) {
+      parts.push(trSentence(t0) + (!isAll && t0.role !== 'general' ? ui(L, 'xRole_' + t0.role, { area: theme }) : ''));
+      const t1 = a.tr.find((x, i) => i > 0 && x.good !== 0 && x.good !== t0.good);       // a planet pulling the other way
+      if (t1) parts.push(trSentence(t1));
+    }
+    if (isAll) {
+      const fl = flagLines(L, out.flags);
+      if (fl.length) parts.push(ui(L, 'aNowFlags', { list: fl.join(' ') }));
+    }
+    return clean(parts.join(' '));
+  }
+
+  function whyText(L, out, key, a, tone, theme) {
+    const v = Math.max(0, O.AREA_KEYS.indexOf(key)) % 2, B = (k) => (v ? k + 'B' : k);
+    const parts = [], W = O.WEIGHTS[out.period];
+    const names = { N: ui(L, 'aCompN', { theme }), D: ui(L, 'aCompD'), T: ui(L, 'aCompT') };
+    const comps = out.reduced ? [{ k: 'T', v: a.parts.T }] : [{ k: 'N', v: W[0] * a.parts.N }, { k: 'D', v: W[1] * a.parts.D }, { k: 'T', v: W[2] * a.parts.T }];
+    if (out.reduced) parts.push(ui(L, 'aWhyReduced'));
+    const sorted = comps.slice().sort((x, y) => x.v - y.v), lo = sorted[0], hi = sorted[sorted.length - 1];
+    const T = 0.015, BIG = 0.03;
+    if (tone === 2) {
+      parts.push(ui(L, lo.v < -T ? B('aWhyDown') : 'aWhyWeak', { comp: names[lo.k], theme }));
+      if (hi !== lo && hi.v > BIG) parts.push(ui(L, 'aWhyBut', { comp: names[hi.k] }));
+    } else if (tone === 0) {
+      parts.push(ui(L, hi.v > T ? B('aWhyUp') : 'aWhyBest', { comp: names[hi.k], theme }));
+      if (hi !== lo && lo.v < -BIG) parts.push(ui(L, 'aWhyCaveat', { comp: names[lo.k] }));
+    } else if (hi !== lo && hi.v > 0.01 && lo.v < -0.01) parts.push(ui(L, B('aWhyMix'), { good: names[hi.k], bad: names[lo.k], theme }));
+    else if (hi.v > T) parts.push(ui(L, B('aWhyUp'), { comp: names[hi.k], theme }));
+    else if (lo.v < -T) parts.push(ui(L, B('aWhyDown'), { comp: names[lo.k], theme }));
+    if (!out.reduced) parts.push(at(L, v ? 'aPerspB' : 'aPersp', toneOf(a.natalLabel) * 3 + tone).replace(/\{theme\}/g, theme));
+    return clean(parts.map(cap).join(' '));
+  }
+
+  // The planet to keep in mind for the optional remedy: the running period that is most uncomfortable, else the transit that presses, else the area's own significator
+  function remedyPlanet(a, key) {
+    const d = (a.dasha || []).filter((x) => (key === 'overall' || x.linked) && x.q <= -0.2).sort((x, y) => x.q - y.q)[0];
+    if (d) return d.planet;
+    const t = (a.tr || []).find((x) => x.good < 0);
+    if (t) return t.planet;
+    return key === 'overall' ? 'Mo' : R.AREAS[key].karakas[0];
+  }
+
+  function whenText(L, out, key, a, next, zone, theme) {
+    const parts = [], cur = a.label;
+    if (next && next.areas && next.areas[key]) {
+      const nl = next.areas[key].label, d = RANK[nl] - RANK[cur], tn = toneOf(cur);
+      const wk = d > 0 ? (tn === 0 ? 'aWhenNext_up0' : 'aWhenNext_up') : d < 0 ? 'aWhenNext_down' : 'aWhenNext_same' + tn;
+      parts.push(ui(L, wk, { when: rangeText(L, next, zone), theme, label: n.label(L, nl) }));
+    }
+    // a planet changing sign is mentioned for the overall card and where it is the main transit of this area or is tied to it
+    const ev = (out.events || []).find((e) => (key === 'overall' ? (a.tr || []) : (a.tr || []).filter((x, i) => i === 0 || x.role === 'karaka' || x.role === 'ruler')).some((x) => x.planet === e.planet));
+    if (ev) parts.push(ui(L, 'aWhenIngress', { planet: n.planet(L, ev.planet), date: RD.fmtDate(ev.atMs, zone), h: ev.hMoon, fav: ui(L, ev.fav ? 'oFavYes' : 'oFavNo') }));
+    const dn = out.dashaNow;
+    if (dn && dn.next && out.period !== 'day') {
+      const p = { antar: n.planet(L, dn.antar), end: RD.fmtDate(dn.antarEnd - 1000, zone), next: n.planet(L, dn.next), theme };
+      if (key === 'overall') {
+        const dq = dn.qNext - dn.qAntar;
+        parts.push(ui(L, dq > 0.15 ? 'aWhenDashaUp' : dq < -0.15 ? 'aWhenDashaDown' : 'aWhenDashaSame', p));
+      } else if (a.nextLinked) parts.push(ui(L, dn.qNext >= 0.2 ? 'aWhenAreaUp' : dn.qNext <= -0.2 ? 'aWhenAreaDown' : 'aWhenAreaMid', p));
+    }
+    return clean(parts.join(' '));
+  }
+
+  // How sure the reading is. The three parts of the score (birth chart, running periods, planet movements) either point the same way or they do not.
+  function signalOf(L, out, a, tone) {
+    const W = O.WEIGHTS[out.period], T = 0.015;
+    const comps = out.reduced ? [a.parts.T] : [W[0] * a.parts.N, W[1] * a.parts.D, W[2] * a.parts.T];
+    let level, why;
+    if (out.reduced) { level = tone !== 1 && Math.abs(a.parts.T) >= 0.1 ? 'moderate' : 'weak'; why = 'reduced'; }
+    else if (tone === 1) {
+      const conflict = comps.some((x) => x > 0.01) && comps.some((x) => x < -0.01);
+      level = conflict ? 'weak' : 'moderate'; why = conflict ? 'weak_mixed' : 'calm';
+    } else {
+      const dir = tone === 0 ? 1 : -1, agree = comps.filter((x) => x * dir > T).length;
+      const strongEnough = tone === 0 ? a.pct >= 65 : a.pct <= 14;
+      if (agree === comps.length && strongEnough) { level = 'strong'; why = 'strong'; }
+      else if (agree >= 2) { level = 'moderate'; why = 'moderate'; }
+      else { level = 'weak'; why = 'weak'; }
+    }
+    const idx = { strong: 0, moderate: 1, weak: 2 }[level];
+    return { level, name: at(L, 'aSigName', idx), why: ui(L, 'aSigWhy_' + why), dots: 3 - idx };
+  }
+
+  function analysis(L, out, key, zone, next, a, tone, seen) {
+    const theme = ui(L, THEME_KEY[key]), sig = signalOf(L, out, a, tone);
+    const o = out.zone ? out : Object.assign({}, out, { zone });
+    const sections = [
+      { id: 'now', title: ui(L, 'aSecNow'), text: nowText(L, o, key, a, theme) },
+      { id: 'why', title: ui(L, 'aSecWhy'), text: whyText(L, o, key, a, tone, theme) },
+      { id: 'can', title: ui(L, 'aSecCan'), text: ui(L, 'aCanLead_' + sig.level) + ' ' + at(L, 'xEx_' + key, tone) },
+      { id: 'do', title: ui(L, 'aSecDo'), text: at(L, 'aAct_' + key, tone) },
+      { id: 'when', title: ui(L, 'aSecWhen'), text: whenText(L, o, key, a, next, zone, theme) },
+    ];
+    if (tone >= 1) {
+      const pl = remedyPlanet(a, key);
+      const again = seen && seen.has(pl);
+      if (seen) seen.add(pl);
+      sections.push({ id: 'rem', title: ui(L, 'aSecRem'), text: again ? ui(L, 'aRemSee', { planet: n.planet(L, pl) }) : ui(L, 'aRemWrap', { planet: n.planet(L, pl), remedy: at(L, 'aRem', ORDER.indexOf(pl)) }) });
+    }
+    return { headline: at(L, 'aHead_' + key, tone), sections: sections.filter((x) => x.text), signal: sig };
+  }
+
   // The card for one area
-  function areaCard(L, out, key, zone) {
+  function areaCard(L, out, key, zone, next, seen) {
     const a = out.areas[key], lines = [];
     if (key !== 'overall') {
       const def = R.AREAS[key];
@@ -103,10 +225,13 @@
     if (key === 'overall') lines.push(...flagLines(L, out.flags));
     if (key === 'health') lines.push(ui(L, 'oHealthNote'));
     const mono = out.slotPeriod === 'month' ? 'Months' : 'Days';
-    const tone = a.label === 'strong' || a.label === 'good' ? 0 : a.label === 'mixed' ? 1 : 2;
+    const tone = toneOf(a.label);
+    const an = analysis(L, out, key, zone, next, a, tone, seen);
     return {
-      key, title: areaTitle(L, key), label: n.label(L, a.label), labelKey: a.label, pct: a.pct,
-      bar: Math.max(6, Math.round(a.pct)), sentence: sentence(L, key, a.label), lines,
+      key, title: areaTitle(L, key), label: n.label(L, a.label), labelKey: a.label, pct: a.pct, tone,
+      bar: Math.max(12, Math.round(a.pct)), headline: an.headline, sections: an.sections, moreTitle: ui(L, 'aMoreSum'),
+      signal: an.signal.level, signalName: an.signal.name, signalWhy: an.signal.why, signalDots: an.signal.dots,
+      sentence: an.headline, lines,
       exampleHead: ui(L, 'xExHead'), example: at(L, 'xEx_' + key, tone),
       best: a.best.map((s) => slotLabel(L, s, out.slotPeriod, zone)), caution: a.caution.map((s) => slotLabel(L, s, out.slotPeriod, zone)),
       bestTitle: ui(L, 'oBest' + mono), cautionTitle: ui(L, 'oCaution' + mono),
@@ -137,9 +262,9 @@
   }
 
   // Everything the Home tab and the PDF need for one period
-  function periodModel(L, out, zone, placeText) {
+  function periodModel(L, out, zone, placeText, next) {
     const keys = ['overall'].concat(O.AREA_KEYS);
-    const cards = {}; keys.forEach((k) => { cards[k] = areaCard(L, out, k, zone); });
+    const cards = {}, seen = new Set(); keys.forEach((k) => { cards[k] = areaCard(L, out, k, zone, next, seen); });
     return {
       period: out.period, title: periodTitle(L, out.period), range: rangeText(L, out, zone), reduced: out.reduced,
       overall: cards.overall, areas: O.AREA_KEYS.map((k) => cards[k]), cards,

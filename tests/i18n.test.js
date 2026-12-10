@@ -44,7 +44,14 @@ for (const m of src.matchAll(/'((?:tab|tone|err|aErr|th|s|p|d|c|f|l|r|a|o|qa|ck|
 ['karaka', 'ruler', 'moves', 'general'].forEach((r) => keys.add('xRole_' + r));
 ['xLearnTable', 'xLearnChart', 'xLearnPanchang', 'xLearnKaraka', 'xLearnAv', 'xLearnVarga', 'xLearnYoga', 'xLearnAreas', 'xLearnLive', 'xLearnHome', 'xStateGood', 'xStateBad', 'xStateMid', 'xLinkYes', 'xLinkNo',
   'xDayLordVara', 'xDayLordNak', 'xBgDay', 'xBgLong', 'xDig', 'xWho', 'xPGood', 'xPBad', 'xDashaTheme', 'xChandra', 'xTaraMeaning', 'xRashiTrait', 'xEvTieYes', 'xEvTieNo', 'xEvBeforeBirth', 'xEvFuture'].forEach((k) => keys.add(k));
-keys.delete('xRole_'); keys.delete('xEx_');
+// analysis keys the code builds from parts (per area, per tone, per planet, per state)
+['career', 'wealth', 'love', 'marriage', 'family', 'health', 'education', 'foreign', 'spirituality', 'overall'].forEach((a) => { keys.add('aHead_' + a); keys.add('aAct_' + a); });
+['good', 'bad', 'mid'].forEach((q) => { keys.add('aNowAll_' + q); keys.add('aNowLink_' + q); });
+keys.add('aNowLink_none'); ['Good', 'Bad', 'Mid'].forEach((q) => keys.add('aNowTr' + q));
+['up0', 'up', 'down', 'same0', 'same1', 'same2'].forEach((q) => keys.add('aWhenNext_' + q));
+['aCanLead_strong', 'aCanLead_moderate', 'aCanLead_weak', 'aSigName', 'aSigWhy_strong', 'aSigWhy_moderate', 'aSigWhy_weak_mixed', 'aSigWhy_weak', 'aSigWhy_calm', 'aSigWhy_reduced', 'aWhenAreaUp', 'aWhenAreaDown', 'aWhenAreaMid', 'aWhenDashaUp', 'aWhenDashaDown', 'aWhenDashaSame', 'aWhenIngress', 'aWhyUp', 'aWhyDown', 'aWhyMix', 'aWhyUpB', 'aWhyDownB', 'aWhyMixB', 'aWhyWeak', 'aWhyBest',
+  'aWhyBut', 'aWhyCaveat', 'aWhyReduced', 'aCompN', 'aCompD', 'aCompT', 'aPersp', 'aPerspB', 'aRem', 'aRemWrap', 'aRemSee', 'aNowDasha', 'aNowFlags', 'aSecNow', 'aSecWhy', 'aSecCan', 'aSecDo', 'aSecWhen', 'aSecRem', 'aMoreSum'].forEach((k) => keys.add(k));
+keys.delete('xRole_'); keys.delete('xEx_'); ['aNowAll_', 'aNowLink_', 'aNowTr', 'aWhenNext_', 'aSigWhy_', 'aCanLead_'].forEach((k) => keys.delete(k));
 keys.delete('v'); keys.delete('oBest'); keys.delete('oCaution');   // prefixes; the full names are listed above
 const missing = [...keys].filter((k) => EN.ui[k] === undefined);
 assert.deepStrictEqual(missing, [], 'screen code uses keys that do not exist: ' + missing.join(', '));

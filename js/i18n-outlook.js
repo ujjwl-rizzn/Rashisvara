@@ -13,7 +13,7 @@
   X.en = {
     tabHome: 'Home',
     oTitle: 'Your predictions', oFor: 'Predictions for {name}',
-    oIntro: 'Day, week, month and year outlooks for each part of life, worked out from your own birth chart by traditional rules. They show tendencies, not promises, and every score comes with its reasons.',
+    oIntro: 'Day, week, month and year outlooks for each part of life, worked out from your own birth chart by traditional rules. Each one tells you what is likely, how strong the signal is, and the reasons behind it.',
     oEnter: 'Enter birth details', oNeedChart: 'Add your birth details first. Your predictions will appear here.',
     oPeriodLabel: 'Period', oDay: 'Today', oWeek: 'Next 7 days', oMonth: 'Next 30 days', oYear: 'Next 12 months', oOverall: 'Overall',
     oRange: '{from} to {to}', oWhy: 'Why this result?',
@@ -99,7 +99,7 @@
   X.hi = {
     tabHome: 'होम',
     oTitle: 'आपका फलादेश', oFor: '{name} का फलादेश',
-    oIntro: 'आपकी अपनी जन्म कुंडली से पारंपरिक नियमों के आधार पर जीवन के हर क्षेत्र का दिन, सप्ताह, महीने और साल का अनुमान। ये प्रवृत्तियाँ हैं, वादे नहीं, और हर अंक के साथ उसका कारण दिया गया है।',
+    oIntro: 'आपकी अपनी जन्म कुंडली से पारंपरिक नियमों के आधार पर जीवन के हर क्षेत्र का दिन, सप्ताह, महीने और साल का अनुमान। हर एक बताता है कि क्या संभावित है, संकेत कितना मज़बूत है, और उसके पीछे के कारण क्या हैं।',
     oEnter: 'जन्म विवरण भरें', oNeedChart: 'पहले अपना जन्म विवरण भरें। आपका फलादेश यहाँ दिखेगा।',
     oPeriodLabel: 'अवधि', oDay: 'आज', oWeek: 'अगले 7 दिन', oMonth: 'अगले 30 दिन', oYear: 'अगले 12 महीने', oOverall: 'कुल मिलाकर',
     oRange: '{from} से {to}', oWhy: 'यह नतीजा क्यों?',
@@ -185,7 +185,7 @@
   X.bn = {
     tabHome: 'হোম',
     oTitle: 'আপনার পূর্বাভাস', oFor: '{name}-এর পূর্বাভাস',
-    oIntro: 'আপনার নিজের জন্মকুণ্ডলী থেকে ঐতিহ্যগত নিয়মে জীবনের প্রতিটি ক্ষেত্রের দিন, সপ্তাহ, মাস ও বছরের আভাস। এগুলো প্রবণতা, প্রতিশ্রুতি নয়, আর প্রতিটি স্কোরের সঙ্গে তার কারণ দেওয়া আছে।',
+    oIntro: 'আপনার নিজের জন্মকুণ্ডলী থেকে ঐতিহ্যগত নিয়মে জীবনের প্রতিটি ক্ষেত্রের দিন, সপ্তাহ, মাস ও বছরের আভাস। প্রতিটিতে বলা আছে কী সম্ভাব্য, সংকেত কতটা শক্তিশালী, এবং তার পেছনের কারণ।',
     oEnter: 'জন্মের তথ্য দিন', oNeedChart: 'আগে জন্মের তথ্য দিন। আপনার পূর্বাভাস এখানে দেখা যাবে।',
     oPeriodLabel: 'সময়কাল', oDay: 'আজ', oWeek: 'আগামী ৭ দিন', oMonth: 'আগামী ৩০ দিন', oYear: 'আগামী ১২ মাস', oOverall: 'সব মিলিয়ে',
     oRange: '{from} থেকে {to}', oWhy: 'এই ফল কেন?',
@@ -271,7 +271,7 @@
   X.hn = {
     tabHome: 'Home',
     oTitle: 'Aapka phaladesh', oFor: '{name} ka phaladesh',
-    oIntro: 'Aapki apni janm kundali se paramparik niyamon ke aadhar par jeevan ke har kshetra ka din, hafte, mahine aur saal ka andaza. Yeh pravrittiyan hain, vaade nahi, aur har ank ke saath uska kaaran diya gaya hai.',
+    oIntro: 'Aapki apni janm kundali se paramparik niyamon ke aadhar par jeevan ke har kshetra ka din, hafte, mahine aur saal ka andaza. Har ek batata hai ki kya sambhavit hai, sanket kitna majboot hai, aur uske peeche ke kaaran kya hain.',
     oEnter: 'Janm vivaran bharein', oNeedChart: 'Pehle apna janm vivaran bharein. Aapka phaladesh yahan dikhega.',
     oPeriodLabel: 'Avadhi', oDay: 'Aaj', oWeek: 'Agle 7 din', oMonth: 'Agle 30 din', oYear: 'Agle 12 mahine', oOverall: 'Kul milakar',
     oRange: '{from} se {to}', oWhy: 'Yeh nateeja kyon?',

@@ -638,18 +638,20 @@ test('PDF report: page one is the predictions summary; chart, running periods, A
   await page.evaluate(() => { window.print = () => { window.__printed = (window.__printed || 0) + 1; }; });
   assert.strictEqual(await page.$$eval('#report > *', (c) => c.length), 0, 'nothing is built until asked');
   await page.click('#btn-pdf'); assert.strictEqual(await page.evaluate(() => window.__printed), 1);
-  assert.strictEqual(await page.$$eval('#report > section', (c) => c.length), 4); assert(/^Rashisvara - Test Person - \d{4}-\d{2}-\d{2}$/.test(await page.title()), 'file name for Save as PDF: ' + await page.title());
+  assert.strictEqual(await page.$$eval('#report > section', (c) => c.length), 8, 'summary, four detailed periods, chart, running periods, plain words'); assert(/^Rashisvara - Test Person - \d{4}-\d{2}-\d{2}$/.test(await page.title()), 'file name for Save as PDF: ' + await page.title());
   assert.strictEqual(await page.$eval('#report', (e) => getComputedStyle(e).display), 'none', 'hidden on screen');
   const out = path.join(os.tmpdir(), 'rsv-report-' + process.pid + '.pdf');
   await page.pdf({ path: out, format: 'A4', printBackground: true });
   const pages = execFileSync('pdftotext', ['-layout', out, '-'], { encoding: 'utf8' }).split('\f').filter((x) => x.trim());
-  assert(pages.length >= 4 && pages.length <= 10, 'page count ' + pages.length);
+  assert(pages.length >= 8 && pages.length <= 30, 'page count ' + pages.length);
   const p1 = pages[0];
   for (const w of ['Rashisvara report', 'Test Person', 'Predictions at a glance', 'Today', 'Next 7 days', 'Next 30 days', 'Next 12 months', 'Overall', 'Career and work', 'Money and income', 'Love and romance', 'Marriage and', 'Family and', 'Wellbeing', 'Studies', 'Rahu Kaal', 'not medical, legal or financial advice']) assert(p1.replace(/\s+/g, ' ').includes(w), 'page 1 lacks "' + w + '"');
   assert(!/Skip to content|Settings|Teach/.test(p1), 'the app screen is not in the PDF'); assert(!/Birth chart\s*\n/.test(p1) && !/Ashtakavarga/.test(p1), 'page one holds only the summary');
   assert((p1.match(/\b(Strong|Good|Mixed|Needs\s+care)\b/g) || []).length >= 38, 'ten rows x four periods of labels');
-  assert(/Birth chart/.test(pages[1]) && /Lagna/.test(pages[1]) && /Panchang/.test(pages[1]), 'page 2: chart');
-  const rest = pages.slice(2).join('\n'); assert(/Running periods/.test(rest) && /Sarvashtakavarga/.test(rest) && /Yogas/.test(rest), 'later pages: dasha, Ashtakavarga, yogas');
+  const detailed = pages.slice(1, 12).join('\n');
+  for (const w of ['What is happening now', 'Why the phase looks like this', 'What you can do', 'When it can change']) assert(detailed.includes(w), 'the detailed analysis pages hold: ' + w);
+  const ci = pages.findIndex((x, i) => i > 0 && /Birth chart/.test(x) && /Lagna/.test(x) && /Panchang/.test(x)); assert(ci > 1, 'a page holds the chart, after the detailed analysis');
+  const rest = pages.slice(ci + 1).join('\n'); assert(/Running periods/.test(rest) && /Sarvashtakavarga/.test(rest) && /Yogas/.test(rest), 'later pages: dasha, Ashtakavarga, yogas');
   // the report goes away again after printing, and the title returns
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint'))); assert.strictEqual(await page.$$eval('#report > *', (c) => c.length), 0); assert(!/^Rashisvara - Test/.test(await page.title()));
   // Hindi and Bengali reports use embedded fonts and contain the translated heading
